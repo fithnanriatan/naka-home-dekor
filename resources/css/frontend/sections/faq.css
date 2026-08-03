@@ -1,0 +1,447 @@
+/*==============================================================================
+ *
+ * NAKA HOME DEKOR
+ *------------------------------------------------------------------------------
+ * File        : faq.css
+ * Folder      : assets/css/sections
+ * Version     : 1.0.0 (Final V1)
+ * Description : FAQ Section
+ * Author      : Ahmad Sulistiyo
+ *
+ *------------------------------------------------------------------------------
+ * TABLE OF CONTENTS
+ *------------------------------------------------------------------------------
+ * 1. FAQ
+ * 2. Container
+ * 3. Header
+ * 4. Badge
+ * 5. Title
+ * 6. Description
+ * 7. FAQ List
+ * 8. FAQ Item
+ *
+ *==============================================================================*/
+
+
+/*==============================================================================
+    1. FAQ
+==============================================================================*/
+
+.faq{
+
+    position:relative;
+
+    overflow:hidden;
+
+    padding-block:var(--section-padding-y);
+
+    background:var(--color-surface);
+
+}
+
+
+/*==============================================================================
+    2. CONTAINER
+==============================================================================*/
+
+.faq__container{
+
+    position:relative;
+
+    z-index:1;
+
+    max-width:var(--container-xl);
+
+    margin-inline:auto;
+
+    padding-inline:var(--space-6);
+
+}
+
+
+/*==============================================================================
+    3. HEADER
+==============================================================================*/
+
+.faq__header{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    text-align:center;
+
+    margin-bottom:var(--space-16);
+
+}
+
+
+/*==============================================================================
+    4. BADGE
+==============================================================================*/
+
+.faq__badge{
+
+    margin-bottom:var(--space-6);
+
+}
+
+
+/*==============================================================================
+    5. TITLE
+==============================================================================*/
+
+.faq__title{
+
+    max-width:720px;
+
+    margin-bottom:var(--space-6);
+
+    font-size:clamp(2.5rem,5vw,4rem);
+
+    font-weight:var(--fw-bold);
+
+    line-height:1.15;
+
+    color:var(--color-text);
+
+}
+
+.faq__title span{
+
+    color:var(--color-primary);
+
+}
+
+
+/*==============================================================================
+    6. DESCRIPTION
+==============================================================================*/
+
+.faq__description{
+
+    max-width:700px;
+
+    color:var(--color-text-light);
+
+    font-size:var(--fs-lg);
+
+    line-height:var(--lh-relaxed);
+
+}
+
+
+/*==============================================================================
+    7. FAQ LIST
+==============================================================================*/
+
+.faq__list{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:var(--space-5);
+
+}
+
+
+/*==============================================================================
+    8. FAQ ITEM
+==============================================================================*/
+
+.faq-item{
+
+    background:var(--color-background);
+
+    border:1px solid var(--color-border);
+
+    border-radius:var(--radius-xl);
+
+    overflow:hidden;
+
+    box-shadow:var(--shadow-sm);
+
+    transition:
+        box-shadow var(--transition-normal),
+        border-color var(--transition-normal);
+
+}
+/*==============================================================================
+    9. FAQ QUESTION
+==============================================================================*/
+
+.faq-item__question{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:var(--space-5);
+
+    width:100%;
+
+    padding:var(--space-6);
+
+    background:transparent;
+
+    border:none;
+
+    cursor:pointer;
+
+    text-align:left;
+
+    font-size:var(--fs-lg);
+
+    font-weight:var(--fw-semibold);
+
+    color:var(--color-text);
+
+    transition:
+        color var(--transition-normal),
+        background var(--transition-normal);
+
+}
+
+.faq-item__question:hover{
+
+    color:var(--color-primary);
+
+}
+
+
+/*==============================================================================
+    10. FAQ ICON
+==============================================================================*/
+
+.faq-item__icon{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    width:40px;
+
+    height:40px;
+
+    border-radius:50%;
+
+    background:rgba(40,89,77,.08);
+
+    color:var(--color-primary);
+
+    flex-shrink:0;
+
+    transition:
+        transform var(--transition-normal),
+        background var(--transition-normal),
+        color var(--transition-normal);
+
+}
+
+
+/*==============================================================================
+    11. FAQ ANSWER
+==============================================================================*/
+
+.faq-item__answer{
+
+    display:grid;
+
+    grid-template-rows:0fr;
+
+    transition:grid-template-rows var(--transition-normal);
+
+}
+
+.faq-item__answer-inner{
+
+    overflow:hidden;
+
+}
+
+.faq-item__answer-content{
+
+    padding:
+
+        0
+
+        var(--space-6)
+
+        var(--space-6);
+
+    color:var(--color-text-light);
+
+    line-height:var(--lh-relaxed);
+
+}
+
+
+/*==============================================================================
+    12. ACTIVE STATE
+==============================================================================*/
+
+.faq-item--active{
+
+    border-color:var(--color-primary);
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+.faq-item--active .faq-item__question{
+
+    color:var(--color-primary);
+
+}
+
+.faq-item--active .faq-item__answer{
+
+    grid-template-rows:1fr;
+
+}
+
+.faq-item--active .faq-item__icon{
+
+    background:var(--color-primary);
+
+    color:var(--color-white);
+
+    transform:rotate(180deg);
+
+}
+
+
+/*==============================================================================
+    13. BACKGROUND DECORATION
+==============================================================================*/
+
+.faq::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:-180px;
+
+    left:-180px;
+
+    width:420px;
+
+    height:420px;
+
+    border-radius:50%;
+
+    background:rgba(40,89,77,.05);
+
+    filter:blur(40px);
+
+}
+
+.faq::after{
+
+    content:"";
+
+    position:absolute;
+
+    right:-180px;
+
+    bottom:-180px;
+
+    width:340px;
+
+    height:340px;
+
+    border-radius:50%;
+
+    background:rgba(200,155,60,.08);
+
+    filter:blur(30px);
+
+}
+
+
+/*==============================================================================
+    14. RESPONSIVE
+==============================================================================*/
+
+@media (max-width:768px){
+
+    .faq__header{
+
+        margin-bottom:var(--space-12);
+
+    }
+
+    .faq-item__question{
+
+        padding:var(--space-5);
+
+        font-size:var(--fs-base);
+
+    }
+
+    .faq-item__answer-content{
+
+        padding:
+
+            0
+
+            var(--space-5)
+
+            var(--space-5);
+
+    }
+
+}
+
+@media (max-width:576px){
+
+    .faq__container{
+
+        padding-inline:var(--space-4);
+
+    }
+
+    .faq__title{
+
+        font-size:2.25rem;
+
+    }
+
+    .faq-item__icon{
+
+        width:36px;
+
+        height:36px;
+
+    }
+
+}
+
+
+/*==============================================================================
+    15. ACCESSIBILITY
+==============================================================================*/
+
+.faq-item__question:focus-visible{
+
+    outline:2px solid var(--color-secondary);
+
+    outline-offset:3px;
+
+}
+
+.faq-item:focus-within{
+
+    outline:2px solid var(--color-secondary);
+
+    outline-offset:4px;
+
+}

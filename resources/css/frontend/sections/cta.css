@@ -1,0 +1,572 @@
+/* ===========================================================
+   NAKA HOME DEKOR
+   CTA SECTION
+   Premium Version 2.0
+   Sprint 2 - Part 2 - Phase 2A
+   =========================================================== */
+
+
+/* ===========================================================
+   1. CTA SECTION
+   =========================================================== */
+
+.cta{
+
+    position: relative;
+
+    width: 100%;
+
+    overflow: hidden;
+
+    padding: 120px 0;
+
+    color: var(--color-white);
+
+    background-color: #111111;
+
+}
+
+
+/* ===========================================================
+   2. BACKGROUND IMAGE
+   =========================================================== */
+
+.cta::before{
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image: url("/assets/images/hero/hero-image.png");
+
+    background-position: center;
+
+    background-size: cover;
+
+    background-repeat: no-repeat;
+
+    filter: blur(3px) brightness(.78);
+
+    transform: scale(1.07);
+
+    z-index: 1;
+
+}
+
+
+/* ===========================================================
+   3. DARK OVERLAY
+   =========================================================== */
+
+.cta::after{
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        linear-gradient(
+
+            180deg,
+
+            rgba(0,0,0,.55),
+
+            rgba(0,0,0,.75)
+
+        );
+
+    z-index: 2;
+
+}
+
+
+/* ===========================================================
+   4. CONTAINER
+   =========================================================== */
+
+.cta__container{
+
+    position: relative;
+
+    z-index: 5;
+
+    width: 100%;
+
+    max-width: 1100px;
+
+    margin: auto;
+
+    padding: 0 24px;
+
+    text-align: center;
+
+}
+
+
+/* ===========================================================
+   5. CONTENT
+   =========================================================== */
+
+.cta__content{
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 28px;
+
+}
+
+
+/* ===========================================================
+   6. SUBTITLE
+   =========================================================== */
+
+.cta__subtitle{
+
+    font-size: .95rem;
+
+    font-weight: 600;
+
+    text-transform: uppercase;
+
+    letter-spacing: .18em;
+
+    color: var(--color-gold);
+
+}
+
+
+/* ===========================================================
+   7. TITLE
+   =========================================================== */
+
+.cta__title{
+
+    max-width: 760px;
+
+    font-size: clamp(2.3rem,5vw,4.4rem);
+
+    line-height: 1.2;
+
+    font-weight: 700;
+
+    color: var(--color-white);
+
+}
+
+
+/* ===========================================================
+   8. DESCRIPTION
+   =========================================================== */
+
+.cta__description{
+
+    max-width: 760px;
+
+    font-size: 1.05rem;
+
+    line-height: 1.9;
+
+    color: rgba(255,255,255,.82);
+
+}
+
+
+/* ===========================================================
+   9. CTA ACTION
+   =========================================================== */
+
+.cta__actions{
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 18px;
+
+    flex-wrap: wrap;
+
+}
+
+
+/* ===========================================================
+   10. BUTTON WRAPPER
+   =========================================================== */
+
+.cta__button{
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+/* ===========================================================
+   11. PRIMARY BUTTON
+   =========================================================== */
+
+.cta__button .btn{
+
+    position: relative;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: .75rem;
+
+    min-width: 220px;
+
+    padding: 18px 36px;
+
+    border-radius: 999px;
+
+    border: none;
+
+    background: linear-gradient(
+        135deg,
+        #D4AF37 0%,
+        #C49A2C 100%
+    );
+
+    color: #FFFFFF;
+
+    font-size: .95rem;
+
+    font-weight: 600;
+
+    letter-spacing: .05em;
+
+    text-decoration: none;
+
+    overflow: hidden;
+
+    cursor: pointer;
+
+    transition: all .35s ease;
+
+    box-shadow:
+        0 15px 35px rgba(212,175,55,.25);
+
+}
+
+/* ===========================================================
+   12. BUTTON SHINE
+   =========================================================== */
+
+.cta__button .btn::before{
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: -120%;
+
+    width: 60%;
+
+    height: 100%;
+
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,.55),
+        transparent
+    );
+
+    transform: skewX(-25deg);
+
+    transition: left .8s ease;
+
+}
+
+.cta__button .btn:hover::before{
+
+    left: 140%;
+
+}
+
+/* ===========================================================
+   13. BUTTON HOVER
+   =========================================================== */
+
+.cta__button .btn:hover{
+
+    transform:
+        translateY(-5px);
+
+    box-shadow:
+
+        0 25px 55px rgba(212,175,55,.35);
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #E2BC4A,
+            #D4AF37
+        );
+
+}
+
+/* ===========================================================
+   14. BUTTON ACTIVE
+   =========================================================== */
+
+.cta__button .btn:active{
+
+    transform: translateY(-2px);
+
+}
+
+/* ===========================================================
+   15. DECORATION
+   =========================================================== */
+
+.cta__content::before{
+
+    content: "";
+
+    position: absolute;
+
+    width: 220px;
+
+    height: 220px;
+
+    top: -90px;
+
+    left: -120px;
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(
+
+            rgba(212,175,55,.18),
+
+            transparent 70%
+
+        );
+
+    filter: blur(40px);
+
+    z-index: -1;
+
+}
+
+.cta__content::after{
+
+    content: "";
+
+    position: absolute;
+
+    width: 240px;
+
+    height: 240px;
+
+    bottom: -120px;
+
+    right: -140px;
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(
+
+            rgba(255,255,255,.08),
+
+            transparent 70%
+
+        );
+
+    filter: blur(60px);
+
+    z-index: -1;
+
+}
+
+/* ===========================================================
+   16. PARALLAX READY
+   =========================================================== */
+
+.cta::before{
+
+    transition:
+
+        transform 1.5s ease;
+
+}
+
+/* ===========================================================
+   17. SECTION HOVER
+   =========================================================== */
+
+.cta:hover::before{
+
+    transform: scale(1.12);
+
+}
+
+/* ===========================================================
+   18. RESPONSIVE TABLET
+   =========================================================== */
+
+@media (max-width:992px){
+
+    .cta{
+
+        padding:90px 0;
+
+    }
+
+    .cta__title{
+
+        font-size:2.7rem;
+
+    }
+
+    .cta__description{
+
+        font-size:1rem;
+
+    }
+
+}
+
+/* ===========================================================
+   19. RESPONSIVE MOBILE
+   =========================================================== */
+
+@media (max-width:768px){
+
+    .cta{
+
+        padding:70px 0;
+
+    }
+
+    .cta__title{
+
+        font-size:2rem;
+
+    }
+
+    .cta__subtitle{
+
+        font-size:.8rem;
+
+    }
+
+    .cta__description{
+
+        font-size:.92rem;
+
+        line-height:1.8;
+
+    }
+
+    .cta__actions{
+
+        width:100%;
+
+    }
+
+    .cta__button{
+
+        width:100%;
+
+    }
+
+    .cta__button .btn{
+
+        width:100%;
+
+    }
+
+}
+
+/* ===========================================================
+   20. SMALL MOBILE
+   =========================================================== */
+
+@media (max-width:480px){
+
+    .cta{
+
+        padding:60px 0;
+
+    }
+
+    .cta__container{
+
+        padding:0 20px;
+
+    }
+
+    .cta__title{
+
+        font-size:1.7rem;
+
+    }
+
+    .cta__description{
+
+        font-size:.88rem;
+
+    }
+
+    .cta__button .btn{
+
+        padding:16px 28px;
+
+        font-size:.88rem;
+
+    }
+
+}
+
+/* ===========================================================
+   21. REDUCED MOTION
+   =========================================================== */
+
+@media (prefers-reduced-motion: reduce){
+
+    .cta::before,
+
+    .cta__button .btn,
+
+    .cta__button .btn::before{
+
+        transition:none;
+
+    }
+
+}
+
+.cta__title span { color: var(--color-secondary); }
+.cta__button { text-decoration: none; }
+.cta__button .btn--outline { background: transparent; border: 1px solid rgba(255,255,255,.38); box-shadow: none; }
+.cta__button .btn--outline:hover { background: rgba(255,255,255,.12); }
+.cta__meta { margin: 0; color: rgba(255,255,255,.48); font-size: .9rem; }.cta__meta i { color: var(--color-secondary); }
+
+.cta::before { display: none; }
+.cta__background { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
+.cta__background img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 58%; filter: blur(3px) brightness(.72); transform: scale(1.06); }

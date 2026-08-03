@@ -1,0 +1,464 @@
+/*==============================================================================
+ *
+ * NAKA HOME DEKOR
+ *------------------------------------------------------------------------------
+ * File        : footer.css
+ * Folder      : assets/css/layout
+ * Version     : 1.0.0 (Final V1)
+ * Description : Footer Layout
+ * Author      : Ahmad Sulistiyo
+ *
+ *------------------------------------------------------------------------------
+ * TABLE OF CONTENTS
+ *------------------------------------------------------------------------------
+ * 1. Footer
+ * 2. Container
+ * 3. Grid
+ * 4. Brand
+ * 5. Widget
+ *
+ *==============================================================================*/
+
+
+/*==============================================================================
+    1. FOOTER
+==============================================================================*/
+
+.footer{
+
+    position:relative;
+
+    background:var(--color-primary-dark);
+
+    color:var(--color-white);
+
+    overflow:hidden;
+
+}
+
+
+/*==============================================================================
+    2. CONTAINER
+==============================================================================*/
+
+.footer__container{
+
+    max-width:var(--container-2xl);
+
+    margin-inline:auto;
+
+    padding:
+
+        var(--space-20)
+
+        var(--space-6)
+
+        var(--space-10);
+
+}
+
+
+/*==============================================================================
+    3. GRID
+==============================================================================*/
+
+.footer__grid{
+
+    display:grid;
+
+    grid-template-columns:
+
+        1.6fr
+
+        1fr
+
+        1fr
+
+        1.2fr;
+
+    gap:var(--space-12);
+
+}
+
+
+/*==============================================================================
+    4. BRAND
+==============================================================================*/
+
+.footer__brand{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.footer__logo{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    margin-bottom:var(--space-6);
+
+}
+
+.footer__logo img{
+
+    width:190px;
+
+    height:auto;
+
+    object-fit:contain;
+
+}
+
+.footer__description{
+
+    max-width:360px;
+
+    color:rgba(255,255,255,.78);
+
+    line-height:var(--lh-relaxed);
+
+}
+
+
+/*==============================================================================
+    5. WIDGET
+==============================================================================*/
+
+.footer__widget{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.footer__title{
+
+    margin-bottom:var(--space-6);
+
+    color:var(--color-white);
+
+    font-size:var(--fs-lg);
+
+    font-weight:var(--fw-semibold);
+
+}
+
+.footer__list{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:var(--space-4);
+
+}
+
+.footer__item{
+
+    display:flex;
+
+    align-items:center;
+
+}
+
+.footer__link{
+
+    color:rgba(255,255,255,.75);
+
+    transition:all var(--transition-normal);
+
+}
+
+.footer__link:hover{
+
+    color:var(--color-secondary);
+
+    transform:translateX(6px);
+
+}
+/*==============================================================================
+    6. CONTACT INFORMATION
+==============================================================================*/
+
+.footer__contact{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:var(--space-4);
+
+}
+
+.footer__contact-item{
+
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:var(--space-3);
+
+    color:rgba(255,255,255,.75);
+
+}
+
+.footer__contact-icon{
+
+    color:var(--color-secondary);
+
+    flex-shrink:0;
+
+}
+
+
+/*==============================================================================
+    7. SOCIAL MEDIA
+==============================================================================*/
+
+.footer__social{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:var(--space-4);
+
+    margin-top:var(--space-6);
+
+}
+
+.footer__social-link{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    width:44px;
+
+    height:44px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.08);
+
+    color:var(--color-white);
+
+    transition:all var(--transition-normal);
+
+}
+
+.footer__social-link:hover{
+
+    background:var(--color-secondary);
+
+    color:var(--color-white);
+
+    transform:translateY(-4px);
+
+}
+
+
+/*==============================================================================
+    8. DIVIDER
+==============================================================================*/
+
+.footer__divider{
+
+    margin-top:var(--space-12);
+
+    margin-bottom:var(--space-6);
+
+    border-top:1px solid rgba(255,255,255,.10);
+
+}
+
+
+/*==============================================================================
+    9. BOTTOM
+==============================================================================*/
+
+.footer__bottom{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:var(--space-4);
+
+    color:rgba(255,255,255,.65);
+
+    font-size:var(--fs-sm);
+
+}
+
+.footer__copyright{
+
+    color:inherit;
+
+}
+
+.footer__credits{
+
+    color:inherit;
+
+}
+
+
+/*==============================================================================
+    10. SCROLL TO TOP
+==============================================================================*/
+
+.footer__scroll-top{
+
+    position:fixed;
+
+    right:var(--space-6);
+
+    bottom:var(--space-6);
+
+    width:56px;
+
+    height:56px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:50%;
+
+    background:var(--gradient-primary);
+
+    color:var(--color-white);
+
+    box-shadow:var(--shadow-lg);
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:all var(--transition-normal);
+
+    z-index:var(--z-fixed);
+
+}
+
+.footer__scroll-top--show{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+.footer__scroll-top:hover{
+
+    transform:translateY(-6px);
+
+}
+
+
+/*==============================================================================
+    11. RESPONSIVE
+==============================================================================*/
+
+@media (max-width:992px){
+
+    .footer__grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+}
+
+@media (max-width:768px){
+
+    .footer__container{
+
+        padding-top:var(--space-16);
+
+    }
+
+    .footer__grid{
+
+        grid-template-columns:1fr;
+
+        gap:var(--space-10);
+
+    }
+
+    .footer__bottom{
+
+        flex-direction:column;
+
+        text-align:center;
+
+    }
+
+}
+
+@media (max-width:576px){
+
+    .footer__container{
+
+        padding-inline:var(--space-4);
+
+    }
+
+    .footer__social{
+
+        justify-content:center;
+
+    }
+
+    .footer__scroll-top{
+
+        right:var(--space-4);
+
+        bottom:var(--space-4);
+
+    }
+
+}
+
+
+/*==============================================================================
+    12. ACCESSIBILITY
+==============================================================================*/
+
+.footer a:focus-visible{
+
+    outline:2px solid var(--color-secondary);
+
+    outline-offset:4px;
+
+}
+
+
+/*==============================================================================
+    13. PRINT
+==============================================================================*/
+
+@media print{
+
+    .footer{
+
+        display:none;
+
+    }
+
+}
+
+/* Production footer */
+#site-footer { background:#202020; }.footer { background:#202020; }.footer__container { max-width:1320px; padding:76px 24px 26px; }.footer__grid { gap:56px; }.footer__logo { display:inline-flex; align-items:baseline; gap:10px; color:#fff; font-size:1.45rem; font-weight:800; letter-spacing:-.05em; line-height:1; text-decoration:none; }.footer__logo span { display:inline; margin:0; color:#d3a13e; font-size:.65rem; font-weight:600; letter-spacing:.28em; white-space:nowrap; }.footer__description { margin:28px 0 0; color:#b6b5b1; font-size:.94rem; line-height:1.8; }.footer__title { margin:0 0 24px; color:#fff; font-size:.92rem; letter-spacing:.08em; text-transform:uppercase; }.footer__list { margin:0; padding:0; list-style:none; color:#b6b5b1; font-size:.9rem; }.footer__list li { margin:0 0 16px; }.footer__link { color:#b6b5b1; text-decoration:none; }.footer__link:hover { color:#d3a13e; transform:translateX(4px); }.footer__social { gap:10px; margin-top:28px; }.footer__social-link { width:36px; height:36px; border:1px solid rgba(255,255,255,.12); background:#2d2d2d; text-decoration:none; }.footer__social-link:hover { background:#35665c; transform:translateY(-4px); }.footer__contact { gap:16px; }.footer__contact p { margin:0; color:#b6b5b1; font-size:.9rem; line-height:1.5; }.footer__contact i { width:20px; color:#d3a13e; }.footer__divider { margin:52px 0 22px; }.footer__bottom { color:#858585; font-size:.78rem; }

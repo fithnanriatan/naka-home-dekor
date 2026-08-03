@@ -1,0 +1,487 @@
+/* ===========================================================
+   NAKA HOME DEKOR
+   FLOATING BUTTONS
+   Premium Version 2.0
+   Sprint 2 - Part 2 - Phase 3A
+   =========================================================== */
+
+/* ===========================================================
+   1. FLOATING WRAPPER
+   =========================================================== */
+
+.floating{
+
+    position: fixed;
+
+    right: 28px;
+
+    bottom: 32px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 16px;
+
+    z-index: 900;
+
+}
+
+/* ===========================================================
+   2. FLOATING BUTTON
+   =========================================================== */
+
+.floating__button{
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 62px;
+
+    height: 62px;
+
+    border-radius: 50%;
+
+    text-decoration: none;
+
+    overflow: hidden;
+
+    transition: all .35s ease;
+
+}
+
+/* ===========================================================
+   3. WHATSAPP
+   =========================================================== */
+
+.floating__button--whatsapp{
+
+    background: linear-gradient(
+        135deg,
+        #25D366,
+        #128C7E
+    );
+
+    color: #fff;
+
+    box-shadow:
+        0 12px 30px rgba(37,211,102,.28);
+
+}
+
+/* ===========================================================
+   4. CALL
+   =========================================================== */
+
+.floating__button--call{
+
+    background: linear-gradient(
+        135deg,
+        var(--color-gold),
+        #C99827
+    );
+
+    color: #fff;
+
+    box-shadow:
+        0 12px 30px rgba(212,175,55,.28);
+
+}
+
+/* ===========================================================
+   5. ICON
+   =========================================================== */
+
+.floating__button i{
+
+    font-size: 1.35rem;
+
+    transition: all .35s ease;
+
+}
+
+/* ===========================================================
+   6. HOVER
+   =========================================================== */
+
+.floating__button:hover{
+
+    transform:
+
+        translateY(-6px)
+
+        scale(1.05);
+
+}
+
+.floating__button:hover i{
+
+    transform: scale(1.15);
+
+}
+
+/* ===========================================================
+   7. ACTIVE
+   =========================================================== */
+
+.floating__button:active{
+
+    transform: scale(.96);
+
+}
+
+/* ===========================================================
+   8. PULSE PREPARATION
+   =========================================================== */
+
+.floating__button::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:50%;
+
+    opacity:0;
+
+}
+/* ===========================================================
+   9. TOOLTIP
+   =========================================================== */
+
+.floating__tooltip{
+
+    position:absolute;
+
+    right:78px;
+
+    top:50%;
+
+    transform:
+        translateY(-50%)
+        translateX(12px);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    white-space:nowrap;
+
+    padding:10px 18px;
+
+    border-radius:999px;
+
+    background:#111111;
+
+    color:#FFFFFF;
+
+    font-size:.85rem;
+
+    font-weight:500;
+
+    letter-spacing:.02em;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:all .35s ease;
+
+    pointer-events:none;
+
+    box-shadow:
+        0 12px 30px rgba(0,0,0,.18);
+
+}
+
+.floating__tooltip::after{
+
+    content:"";
+
+    position:absolute;
+
+    right:-6px;
+
+    top:50%;
+
+    width:12px;
+
+    height:12px;
+
+    background:#111111;
+
+    transform:
+        translateY(-50%)
+        rotate(45deg);
+
+}
+
+/* ===========================================================
+   10. TOOLTIP HOVER
+   =========================================================== */
+
+.floating__button:hover .floating__tooltip{
+
+    opacity:1;
+
+    visibility:visible;
+
+    transform:
+        translateY(-50%)
+        translateX(0);
+
+}
+
+/* ===========================================================
+   11. RIPPLE EFFECT
+   =========================================================== */
+
+.floating__button::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-8px;
+
+    border-radius:50%;
+
+    border:2px solid rgba(255,255,255,.35);
+
+    opacity:0;
+
+    animation:
+        floatingRipple 2.8s infinite;
+
+}
+
+/* ===========================================================
+   12. PULSE GLOW
+   =========================================================== */
+
+.floating__button--whatsapp{
+
+    animation:
+        whatsappPulse 2.8s ease infinite;
+
+}
+
+.floating__button--call{
+
+    animation:
+        callPulse 2.8s ease infinite;
+
+}
+
+/* ===========================================================
+   13. KEYFRAMES
+   =========================================================== */
+
+@keyframes floatingRipple{
+
+    0%{
+
+        transform:scale(.8);
+
+        opacity:.55;
+
+    }
+
+    70%{
+
+        transform:scale(1.45);
+
+        opacity:0;
+
+    }
+
+    100%{
+
+        opacity:0;
+
+    }
+
+}
+
+@keyframes whatsappPulse{
+
+    0%{
+
+        box-shadow:
+
+            0 12px 30px rgba(37,211,102,.25);
+
+    }
+
+    50%{
+
+        box-shadow:
+
+            0 18px 40px rgba(37,211,102,.45);
+
+    }
+
+    100%{
+
+        box-shadow:
+
+            0 12px 30px rgba(37,211,102,.25);
+
+    }
+
+}
+
+@keyframes callPulse{
+
+    0%{
+
+        box-shadow:
+
+            0 12px 30px rgba(212,175,55,.25);
+
+    }
+
+    50%{
+
+        box-shadow:
+
+            0 18px 40px rgba(212,175,55,.45);
+
+    }
+
+    100%{
+
+        box-shadow:
+
+            0 12px 30px rgba(212,175,55,.25);
+
+    }
+
+}
+
+/* ===========================================================
+   14. HOVER SHADOW
+   =========================================================== */
+
+.floating__button--whatsapp:hover{
+
+    box-shadow:
+
+        0 22px 50px rgba(37,211,102,.42);
+
+}
+
+.floating__button--call:hover{
+
+    box-shadow:
+
+        0 22px 50px rgba(212,175,55,.42);
+
+}
+
+/* ===========================================================
+   15. MOBILE
+   =========================================================== */
+
+@media (max-width:768px){
+
+    .floating{
+
+        right:18px;
+
+        bottom:20px;
+
+        gap:14px;
+
+    }
+
+    .floating__button{
+
+        width:56px;
+
+        height:56px;
+
+    }
+
+    .floating__button i{
+
+        font-size:1.2rem;
+
+    }
+
+    .floating__tooltip{
+
+        display:none;
+
+    }
+
+}
+
+/* ===========================================================
+   16. SMALL MOBILE
+   =========================================================== */
+
+@media (max-width:480px){
+
+    .floating{
+
+        right:14px;
+
+        bottom:18px;
+
+    }
+
+    .floating__button{
+
+        width:52px;
+
+        height:52px;
+
+    }
+
+}
+
+/* ===========================================================
+   17. ACCESSIBILITY
+   =========================================================== */
+
+.floating__button:focus-visible{
+
+    outline:3px solid rgba(212,175,55,.45);
+
+    outline-offset:5px;
+
+}
+
+/* ===========================================================
+   18. REDUCED MOTION
+   =========================================================== */
+
+@media (prefers-reduced-motion: reduce){
+
+    .floating__button,
+
+    .floating__button::before,
+
+    .floating__tooltip{
+
+        animation:none;
+
+        transition:none;
+
+    }
+
+}
+
+/* ===========================================================
+   END OF FILE
+   =========================================================== */
