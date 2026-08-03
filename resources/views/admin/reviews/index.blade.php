@@ -1,0 +1,94 @@
+@extends('layouts.admin')
+
+@section('title', 'Manajemen Ulasan')
+@section('page-title', 'Manajemen Ulasan')
+
+@section('content')
+    <div class="card">
+        <div class="card-header">
+            <form method="GET" class="row g-2">
+                <div class="col-sm-6 col-md-3">
+                    <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
+                        <option value="">Semua Status</option>
+                        <option value="pending" {{ request('status') === 'pending' ? 'selected' : '' }}>Menunggu Persetujuan</option>
+                        <option value="approved" {{ request('status') === 'approved' ? 'selected' : '' }}>Disetujui</option>
+                    </select>
+                </div>
+                @if (request('status'))
+                    <div class="col-auto">
+                        <a href="{{ route('admin.reviews.index') }}" class="btn btn-sm btn-outline-secondary">Reset</a>
+                    </div>
+                @endif
+            </form>
+        </div>
+        <div class="p-0 card-body">
+            <div class="table-responsive">
+                <table class="table mb-0 align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Customer</th>
+                            <th>Proyek</th>
+                            <th class="text-center">Rating</th>
+                            <th>Komentar</th>
+                            <th class="text-center">Status</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse ($reviews as $review)
+                            <tr>
+                                <td>{{ $review->customer->name }}</td>
+                                <td>
+                                    @if ($review->project)
+                                        <a href="{{ route('admin.projects.show', $review->project) }}">{{ $review->project->name }}</a>
+                                    @else
+                                        <span class="text-muted">-</span>
+                                    @endif
+                                </td>
+                                <td class="text-center text-nowrap">
+                                    @for ($i = 1; $i <= 5; $i++)
+                                        <i class="bi {{ $i <= $review->rating ? 'bi-star-fill text-warning' : 'bi-star text-muted' }}"></i>
+                                    @endfor
+                                </td>
+                                <td style="max-width:320px;">{{ $review->comment }}</td>
+                                <td class="text-center">
+                                    @if ($review->is_approved)
+                                        <span class="badge rounded-pill text-bg-success">Disetujui</span>
+                                    @else
+                                        <span class="badge rounded-pill text-bg-warning">Menunggu</span>
+                                    @endif
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    @unless ($review->is_approved)
+                                        <form method="POST" action="{{ route('admin.reviews.update', $review) }}" class="d-inline">
+                                            @csrf
+                                            @method('PUT')
+                                            <button type="submit" class="btn btn-sm btn-outline-success">
+                                                <i class="bi bi-check-lg"></i> Setujui
+                                            </button>
+                                        </form>
+                                    @endunless
+                                    <form method="POST" action="{{ route('admin.reviews.destroy', $review) }}" class="d-inline"
+                                        onsubmit="return confirm('Tolak dan hapus ulasan ini?');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                                            <i class="bi bi-trash"></i> Hapus
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="6" class="py-4 text-center text-muted">Belum ada ulasan masuk.</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        @if ($reviews->hasPages())
+            <div class="bg-white card-footer">{{ $reviews->links() }}</div>
+        @endif
+    </div>
+@endsection

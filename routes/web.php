@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\PortfolioController;
 use App\Http\Controllers\Admin\ProjectController;
 use App\Http\Controllers\Admin\ProjectPaymentController;
 use App\Http\Controllers\Admin\ProjectProgressController;
+use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\ProfileController;
 use App\Models\Project;
@@ -61,12 +62,7 @@ Route::middleware(['auth', 'role:admin'])
 
         Route::resource('portfolios', PortfolioController::class)->except(['show']);
         Route::resource('services', ServiceController::class)->except(['show']);
-
-        // Modul berikutnya akan ditambahkan di sini:
-        // Route::resource('customers', CustomerController::class);
-        // Route::resource('portfolios', PortfolioController::class);
-        // Route::resource('services', ServiceController::class);
-        // Route::resource('reviews', ReviewController::class)->only(['index', 'update', 'destroy']);
+        Route::resource('reviews', ReviewController::class)->only(['index', 'update', 'destroy']);
     });
 
 /*
