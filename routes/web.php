@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Customer\DashboardController as CustomerDashboardController;
+use App\Http\Controllers\Customer\ProjectController as CustomerProjectController;
+use App\Http\Controllers\Customer\ReviewController as CustomerReviewController;
 use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\CustomerPasswordController;
 use App\Http\Controllers\Admin\PortfolioController;
@@ -74,13 +77,9 @@ Route::middleware(['auth', 'role:customer'])
     ->prefix('customer')
     ->name('customer.')
     ->group(function () {
-        Route::get('/dashboard', function () {
-            return view('customer.dashboard');
-        })->name('dashboard');
-
-        // Modul berikutnya akan ditambahkan di sini:
-        // Route::get('/projects/{project}', [CustomerProjectController::class, 'show'])->name('projects.show');
-        // Route::post('/projects/{project}/reviews', [CustomerReviewController::class, 'store'])->name('reviews.store');
+        Route::get('/dashboard', [CustomerDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/projects/{project}', [CustomerProjectController::class, 'show'])->name('projects.show');
+        Route::post('/projects/{project}/reviews', [CustomerReviewController::class, 'store'])->name('reviews.store');
     });
 
 /*
