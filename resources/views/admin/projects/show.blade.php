@@ -4,6 +4,16 @@
 @section('page-title', 'Detail Proyek')
 
 @section('page-actions')
+    @if($project->status !== \App\Models\Project::STATUS_COMPLETED)
+    <button type="button" class="btn btn-success btn-sm me-1" data-bs-toggle="modal" data-bs-target="#completeProjectModal">
+        <i class="bi bi-check-circle me-1"></i>Selesaikan Proyek
+    </button>
+    @endif
+    <a href="{{ route('admin.projects.invoice', $project) }}"
+       class="btn btn-danger btn-sm me-1"
+       target="_blank">
+        <i class="bi bi-file-earmark-pdf me-1"></i>Export Invoice PDF
+    </a>
     <a href="{{ route('admin.projects.index') }}" class="btn btn-outline-secondary btn-sm">
         <i class="bi bi-arrow-left me-1"></i>Kembali
     </a>
@@ -277,6 +287,60 @@
             </div>
         </div>
     </div>
+
+    @if($project->status !== \App\Models\Project::STATUS_COMPLETED)
+    <!-- Modal Konfirmasi Selesaikan Proyek -->
+    <div class="modal fade" id="completeProjectModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form method="POST" action="{{ route('admin.projects.complete', $project) }}">
+                    @csrf
+                    @method('PATCH')
+                    <div class="modal-header">
+                        <h5 class="modal-title">Konfirmasi Selesaikan Proyek</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        @php
+                            $totalItems = $project->items->count();
+                            $completedItems = $project->items->where('status', \App\Models\ProjectItem::STATUS_SELESAI)->count();
+                            $unfinishedItems = $totalItems - $completedItems;
+                            $remainingBalance = $project->remainingBalance();
+                        @endphp
+
+                        <div class="mb-3 d-flex align-items-center gap-2">
+                            <i class="bi bi-check-circle-fill text-success fs-4"></i>
+                            <span class="fw-semibold">
+                                {{ $completedItems }} dari {{ $totalItems }} item pekerjaan telah selesai.
+                            </span>
+                        </div>
+
+                        @if($unfinishedItems > 0 || $remainingBalance > 0)
+                            <div class="alert alert-warning">
+                                <h6 class="alert-heading fw-bold mb-2"><i class="bi bi-exclamation-triangle me-1"></i> Perhatian!</h6>
+                                <ul class="mb-0">
+                                    @if($unfinishedItems > 0)
+                                        <li>Masih ada <strong>{{ $unfinishedItems }} item</strong> pekerjaan yang belum berstatus Selesai.</li>
+                                    @endif
+                                    @if($remainingBalance > 0)
+                                        <li>Sisa tagihan sebesar <strong>Rp {{ number_format($remainingBalance, 0, ',', '.') }}</strong> belum dilunasi.</li>
+                                    @endif
+                                </ul>
+                            </div>
+                            <p class="mb-0">Apakah Anda yakin tetap ingin menandai proyek ini sebagai selesai?</p>
+                        @else
+                            <p class="mb-0">Seluruh item pekerjaan telah selesai dan pembayaran telah lunas. Proyek siap ditandai sebagai selesai.</p>
+                        @endif
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-success">Ya, Tandai Selesai</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    @endif
 @endsection
 @push('scripts')
 @if ($errors->hasAny(['label', 'method', 'payment_date', 'amount', 'notes']))

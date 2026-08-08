@@ -61,6 +61,10 @@ Route::middleware(['auth', 'role:admin'])
         })->name('dashboard');
 
         Route::resource('projects', ProjectController::class)->only(['index', 'create', 'store', 'show']);
+        Route::get('/projects/{project}/invoice', [ProjectController::class, 'invoice'])
+            ->name('projects.invoice');
+        Route::patch('/projects/{project}/complete', [ProjectController::class, 'markAsCompleted'])
+            ->name('projects.complete');
 
         Route::get('/projects/{project}/progress', [ProjectProgressController::class, 'create'])
             ->name('projects.progress.create');

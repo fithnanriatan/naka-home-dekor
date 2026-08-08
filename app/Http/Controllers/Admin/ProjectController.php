@@ -7,6 +7,7 @@ use App\Http\Requests\StoreProjectRequest;
 use App\Models\Project;
 use App\Models\User;
 use App\Services\UserAccountService;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -115,5 +116,27 @@ class ProjectController extends Controller
         ]);
 
         return view('admin.projects.show', compact('project'));
+    }
+
+    public function invoice(Project $project)
+    {
+        $project->load(['customer', 'items', 'payments']);
+
+        $invoiceNumber = $project->created_at->format('Ymd') . '/NHD/' . str_pad($project->id, 3, '0', STR_PAD_LEFT);
+        $invoiceDate   = $project->created_at->locale('id')->translatedFormat('d F Y');
+
+        $pdf = Pdf::loadView('admin.projects.invoice', compact('project', 'invoiceNumber', 'invoiceDate'))
+            ->setPaper('a4', 'portrait');
+
+        $filename = 'invoice-' . str_replace(['/', ' '], ['-', '_'], $invoiceNumber) . '.pdf';
+
+        return $pdf->download($filename);
+    }
+
+    public function markAsCompleted(Project $project)
+    {
+        $project->update(['status' => Project::STATUS_COMPLETED]);
+
+        return back()->with('success', 'Status proyek berhasil diubah menjadi Selesai.');
     }
 }
