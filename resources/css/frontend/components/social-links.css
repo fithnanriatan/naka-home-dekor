@@ -1,0 +1,524 @@
+/* ===========================================================
+   NAKA HOME DEKOR
+   SOCIAL LINKS
+   Premium Version 2.0
+   Sprint 2 - Part 2 - Phase 6A
+   =========================================================== */
+
+
+/* ===========================================================
+   1. SOCIAL LINKS
+   =========================================================== */
+
+.social-links{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    flex-wrap:wrap;
+
+}
+
+
+/* ===========================================================
+   2. ITEM
+   =========================================================== */
+
+.social-links__item{
+
+    position:relative;
+
+}
+
+
+/* ===========================================================
+   3. LINK
+   =========================================================== */
+
+.social-links__link{
+
+    position:relative;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    width:52px;
+
+    height:52px;
+
+    border-radius:50%;
+
+    text-decoration:none;
+
+    overflow:hidden;
+
+    background:rgba(255,255,255,.95);
+
+    backdrop-filter:blur(18px);
+
+    color:#222222;
+
+    transition:all .35s ease;
+
+    box-shadow:
+
+        0 10px 25px rgba(0,0,0,.08);
+
+}
+
+
+/* ===========================================================
+   4. ICON
+   =========================================================== */
+
+.social-links__link i{
+
+    font-size:1.15rem;
+
+    transition:all .35s ease;
+
+}
+
+
+/* ===========================================================
+   5. HOVER
+   =========================================================== */
+
+.social-links__link:hover{
+
+    transform:
+
+        translateY(-5px);
+
+    color:#FFFFFF;
+
+    background:
+
+        linear-gradient(
+
+            135deg,
+
+            var(--color-gold),
+
+            #C99827
+
+        );
+
+    box-shadow:
+
+        0 18px 40px rgba(212,175,55,.30);
+
+}
+
+.social-links__link:hover i{
+
+    transform:
+
+        scale(1.15);
+
+}
+
+
+/* ===========================================================
+   6. ACTIVE
+   =========================================================== */
+
+.social-links__link:active{
+
+    transform:
+
+        scale(.95);
+
+}
+
+
+/* ===========================================================
+   7. LABEL
+   =========================================================== */
+
+.social-links__label{
+
+    position:absolute;
+
+    top:-42px;
+
+    left:50%;
+
+    transform:
+
+        translateX(-50%)
+
+        translateY(10px);
+
+    white-space:nowrap;
+
+    padding:8px 14px;
+
+    border-radius:999px;
+
+    background:#111111;
+
+    color:#FFFFFF;
+
+    font-size:.78rem;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:all .3s ease;
+
+    pointer-events:none;
+
+    box-shadow:
+
+        0 10px 25px rgba(0,0,0,.16);
+
+}
+
+.social-links__label::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:-5px;
+
+    width:10px;
+
+    height:10px;
+
+    background:#111111;
+
+    transform:
+
+        translateX(-50%)
+
+        rotate(45deg);
+
+}
+
+.social-links__link:hover + .social-links__label{
+
+    opacity:1;
+
+    visibility:visible;
+
+    transform:
+
+        translateX(-50%)
+
+        translateY(0);
+
+}
+
+
+/* ===========================================================
+   8. PERFORMANCE
+   =========================================================== */
+
+.social-links,
+
+.social-links__link{
+
+    will-change:transform;
+
+    backface-visibility:hidden;
+
+}
+/* ===========================================================
+   9. RIPPLE EFFECT
+   =========================================================== */
+
+.social-links__link::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-8px;
+
+    border-radius:50%;
+
+    border:2px solid rgba(212,175,55,.20);
+
+    opacity:0;
+
+    animation:
+        socialRipple 3s infinite;
+
+}
+
+/* ===========================================================
+   10. PREMIUM GLOW
+   =========================================================== */
+
+.social-links__link::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:50%;
+
+    background:
+
+        radial-gradient(
+
+            rgba(212,175,55,.18),
+
+            transparent 70%
+
+        );
+
+    opacity:0;
+
+    transition:opacity .35s ease;
+
+}
+
+.social-links__link:hover::after{
+
+    opacity:1;
+
+}
+
+/* ===========================================================
+   11. BRAND VARIANTS
+   =========================================================== */
+
+.social-links__link--facebook:hover{
+
+    background:#1877F2;
+
+}
+
+.social-links__link--instagram:hover{
+
+    background:
+        linear-gradient(
+            135deg,
+            #F58529,
+            #DD2A7B,
+            #8134AF
+        );
+
+}
+
+.social-links__link--youtube:hover{
+
+    background:#FF0000;
+
+}
+
+.social-links__link--whatsapp:hover{
+
+    background:#25D366;
+
+}
+
+.social-links__link--linkedin:hover{
+
+    background:#0A66C2;
+
+}
+
+.social-links__link--x:hover{
+
+    background:#111111;
+
+}
+
+/* ===========================================================
+   12. PULSE
+   =========================================================== */
+
+.social-links__link:hover{
+
+    animation:
+
+        socialPulse .8s ease;
+
+}
+
+/* ===========================================================
+   13. KEYFRAMES
+   =========================================================== */
+
+@keyframes socialRipple{
+
+    0%{
+
+        transform:scale(.8);
+
+        opacity:.45;
+
+    }
+
+    70%{
+
+        transform:scale(1.45);
+
+        opacity:0;
+
+    }
+
+    100%{
+
+        opacity:0;
+
+    }
+
+}
+
+@keyframes socialPulse{
+
+    0%{
+
+        transform:
+
+            translateY(-5px)
+
+            scale(1);
+
+    }
+
+    50%{
+
+        transform:
+
+            translateY(-7px)
+
+            scale(1.08);
+
+    }
+
+    100%{
+
+        transform:
+
+            translateY(-5px)
+
+            scale(1);
+
+    }
+
+}
+
+/* ===========================================================
+   14. RESPONSIVE TABLET
+   =========================================================== */
+
+@media (max-width:992px){
+
+    .social-links{
+
+        gap:12px;
+
+    }
+
+    .social-links__link{
+
+        width:48px;
+
+        height:48px;
+
+    }
+
+}
+
+/* ===========================================================
+   15. RESPONSIVE MOBILE
+   =========================================================== */
+
+@media (max-width:768px){
+
+    .social-links{
+
+        gap:10px;
+
+    }
+
+    .social-links__link{
+
+        width:44px;
+
+        height:44px;
+
+    }
+
+    .social-links__link i{
+
+        font-size:1rem;
+
+    }
+
+    .social-links__label{
+
+        display:none;
+
+    }
+
+}
+
+/* ===========================================================
+   16. SMALL MOBILE
+   =========================================================== */
+
+@media (max-width:480px){
+
+    .social-links__link{
+
+        width:40px;
+
+        height:40px;
+
+    }
+
+}
+
+/* ===========================================================
+   17. ACCESSIBILITY
+   =========================================================== */
+
+.social-links__link:focus-visible{
+
+    outline:3px solid rgba(212,175,55,.35);
+
+    outline-offset:5px;
+
+}
+
+/* ===========================================================
+   18. REDUCED MOTION
+   =========================================================== */
+
+@media (prefers-reduced-motion: reduce){
+
+    .social-links__link,
+
+    .social-links__link::before,
+
+    .social-links__link::after{
+
+        animation:none;
+
+        transition:none;
+
+    }
+
+}
+
+/* ===========================================================
+   19. END OF FILE
+   =========================================================== */

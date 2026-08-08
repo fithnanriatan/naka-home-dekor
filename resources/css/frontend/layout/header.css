@@ -1,0 +1,2101 @@
+/*==============================================================================
+ *
+ * NAKA HOME DEKOR
+ *------------------------------------------------------------------------------
+ * File        : header.css
+ * Folder      : assets/css/layout
+ * Version     : 2.0.0
+ * Description : Premium Header
+ * Sprint      : 2
+ * Part        : 3
+ * Phase       : 1A
+ *
+ *==============================================================================*/
+
+
+/*==============================================================================
+    1. HEADER
+==============================================================================*/
+
+.header {
+
+    position: fixed;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    z-index: 1000;
+
+    background: #FFFFFF;
+
+    transition:
+
+        background-color .45s cubic-bezier(.22, .61, .36, 1),
+
+        backdrop-filter .45s cubic-bezier(.22, .61, .36, 1),
+
+        box-shadow .45s cubic-bezier(.22, .61, .36, 1),
+
+        border-color .45s cubic-bezier(.22, .61, .36, 1),
+
+        transform .35s ease;
+
+
+}
+
+
+/*==============================================================================
+    2. HEADER SCROLLED
+==============================================================================*/
+
+.header.is-scrolled {
+
+    background:
+
+        rgba(255, 255, 255, .88);
+
+    backdrop-filter:
+
+        blur(10px);
+
+    -webkit-backdrop-filter:
+
+        blur(10px);
+
+    border-bottom:
+
+        1px solid rgba(255, 255, 255, .18);
+
+    box-shadow:
+
+        0 10px 28px rgba(15, 23, 42, .05);
+
+}
+
+.header.is-solid {
+
+
+    background: #FFFFFF;
+
+    backdrop-filter: none;
+
+    -webkit-backdrop-filter: none;
+
+    border-bottom:
+
+        1px solid rgba(15, 23, 42, .06);
+
+    box-shadow:
+
+        0 10px 30px rgba(15, 23, 42, .08);
+
+}
+
+
+/*==============================================================================
+    3. HEADER CONTAINER
+==============================================================================*/
+
+.header__container {
+
+    position: relative;
+
+    width: 100%;
+
+}
+
+
+/*==============================================================================
+    4. HEADER WRAPPER
+==============================================================================*/
+
+.header__wrapper {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    height: 78px;
+
+    transition:
+        height .35s ease,
+        padding .35s ease;
+
+}
+
+
+/*==============================================================================
+    5. HEADER HEIGHT
+==============================================================================*/
+
+.header.is-scrolled .header__wrapper {
+
+    height: 72px;
+
+}
+
+
+/*==============================================================================
+    6. HEADER BRAND
+==============================================================================*/
+
+.header__brand {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-shrink: 0;
+
+}
+
+
+/*==============================================================================
+    7. LOGO LINK
+==============================================================================*/
+
+.header__logo-link {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    text-decoration: none;
+
+}
+
+
+/*==============================================================================
+    8. LOGO IMAGE
+==============================================================================*/
+
+.header__logo-image {
+
+    width: 46px;
+    height: 46px;
+
+    object-fit: contain;
+
+    transition:
+
+        transform .35s ease;
+
+}
+
+
+/*==============================================================================
+    9. LOGO CONTENT
+==============================================================================*/
+
+.header__logo-content {
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    gap: 2px;
+
+}
+
+
+/*==============================================================================
+    10. LOGO TITLE
+==============================================================================*/
+
+.header__logo-title {
+
+    font-size: 1rem;
+
+    font-weight: 700;
+
+    letter-spacing: .07em;
+
+    color: var(--color-text-primary);
+
+    text-transform: uppercase;
+
+}
+
+
+/*==============================================================================
+    11. LOGO SUBTITLE
+==============================================================================*/
+
+.header__logo-subtitle {
+
+
+    font-size: .68rem;
+
+    letter-spacing: .22em;
+
+    font-weight: 500;
+
+    color: var(--color-text-secondary);
+
+
+    text-transform: uppercase;
+
+}
+
+
+/*==============================================================================
+    12. LOGO HOVER
+==============================================================================*/
+
+.header__logo-link:hover .header__logo-image {
+
+    transform:
+
+        rotate(-4deg) scale(1.05);
+
+}
+
+
+/*==============================================================================
+    13. HEADER OVERLAY
+==============================================================================*/
+
+.header__overlay {
+
+    position: fixed;
+
+    inset: 0;
+
+    background:
+
+        rgba(0, 0, 0, .45);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition:
+
+        opacity .35s ease,
+
+        visibility .35s ease;
+
+    z-index: 998;
+
+}
+
+
+/*==============================================================================
+    14. HEADER DRAWER
+==============================================================================*/
+
+.header__drawer {
+
+    position: fixed;
+
+    top: 0;
+
+    right: -100%;
+
+    width: 340px;
+
+    max-width: 100%;
+
+    height: 100vh;
+
+    background: #FFFFFF;
+
+    transition:
+
+        right .35s ease;
+
+    z-index: 999;
+
+}
+
+
+/*==============================================================================
+    15. JS READY STATE
+==============================================================================*/
+
+.header.is-open .header__overlay {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    pointer-events: auto;
+
+}
+
+.header.is-open .header__drawer {
+
+    right: 0;
+
+}
+
+
+/*==============================================================================
+    16. PERFORMANCE
+==============================================================================*/
+
+.header,
+
+.header__wrapper,
+
+.header__logo-image {
+
+    will-change:
+
+        transform;
+
+    backface-visibility: hidden;
+
+    transform: translateZ(0);
+
+}
+
+
+/*==============================================================================
+    17. ACCESSIBILITY FOUNDATION
+==============================================================================*/
+
+.header a:focus-visible,
+
+.header button:focus-visible {
+
+    outline:
+
+        2px solid rgba(212, 175, 55, .45);
+
+    outline-offset: 4px;
+
+}
+
+
+/*==============================================================================
+    END PHASE 1A
+==============================================================================*/
+/*==============================================================================
+    18. LOGO TITLE HOVER
+==============================================================================*/
+
+.header__logo-link:hover .header__logo-title {
+
+    color: var(--color-gold);
+
+}
+
+.header__logo-link:hover .header__logo-subtitle {
+
+    color: var(--color-text-primary);
+
+}
+
+/*==============================================================================
+    19. HEADER SPACING
+==============================================================================*/
+
+.header__brand {
+
+    margin-right: 32px;
+
+}
+
+/*==============================================================================
+    20. HEADER FLEX
+==============================================================================*/
+
+.header__wrapper>* {
+
+    flex-shrink: 0;
+
+}
+
+/*==============================================================================
+    21. HEADER GLASS EFFECT
+==============================================================================*/
+
+/* .header::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        linear-gradient(to bottom,
+
+            rgba(255, 255, 255, .28),
+
+            rgba(255, 255, 255, 0));
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition:
+
+        opacity .40s ease;
+
+} */
+
+.header.is-scrolled::before {
+
+    opacity: 1;
+
+}
+
+/*==============================================================================
+    22. SHADOW TRANSITION
+==============================================================================*/
+
+.header {
+
+    box-shadow: none;
+
+}
+
+
+
+/*==============================================================================
+    23. DRAWER FOUNDATION
+==============================================================================*/
+
+.header__drawer {
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    padding: 110px 40px 40px;
+
+    overflow-y: auto;
+
+}
+
+/*==============================================================================
+    24. DRAWER SCROLLBAR
+==============================================================================*/
+
+.header__drawer::-webkit-scrollbar {
+
+    width: 6px;
+
+}
+
+.header__drawer::-webkit-scrollbar-thumb {
+
+    background: rgba(212, 175, 55, .35);
+
+    border-radius: 999px;
+
+}
+
+/*==============================================================================
+    25. LOGO TRANSITIONS
+==============================================================================*/
+
+.header__logo-link,
+
+.header__logo-image,
+
+.header__logo-title,
+
+.header__logo-subtitle {
+
+    transition:
+
+        all .35s ease;
+
+}
+
+/*==============================================================================
+    26. FUTURE NAVIGATION
+==============================================================================*/
+
+.header__nav {
+
+    position: relative;
+
+}
+
+.header__actions {
+
+    position: relative;
+
+}
+
+.header__toggle {
+
+    position: relative;
+
+}
+
+/*==============================================================================
+    27. HEADER Z-INDEX
+==============================================================================*/
+
+.header__brand {
+
+    z-index: 5;
+
+}
+
+.header__nav {
+
+    z-index: 5;
+
+}
+
+.header__actions {
+
+    z-index: 5;
+
+}
+
+.header__toggle {
+
+    z-index: 10;
+
+}
+
+/*==============================================================================
+    28. REDUCED MOTION
+==============================================================================*/
+
+@media (prefers-reduced-motion:reduce) {
+
+    .header,
+
+    .header * {
+
+        transition: none !important;
+
+        animation: none !important;
+
+        scroll-behavior: auto;
+
+    }
+
+}
+
+/*==============================================================================
+    29. LARGE DESKTOP FOUNDATION
+==============================================================================*/
+
+@media (min-width:1400px) {
+
+    .header__wrapper {
+
+        height: 84px;
+
+    }
+
+    .header__logo-image {
+        width: 50px;
+        height: 50px;
+
+    }
+
+}
+
+/*==============================================================================
+    30. DESKTOP FOUNDATION
+==============================================================================*/
+
+@media (max-width:1199px) {
+
+    .header__wrapper {
+
+        height: 84px;
+
+    }
+
+}
+
+/*==============================================================================
+    END PHASE 1B
+==============================================================================*/
+/*==============================================================================
+    31. NAVIGATION
+==============================================================================*/
+
+.header__nav {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex: 1;
+
+}
+
+
+/*==============================================================================
+    32. MENU
+==============================================================================*/
+
+.header__menu {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 42px;
+
+    margin: 0;
+
+    padding: 0;
+
+}
+
+
+/*==============================================================================
+    33. MENU ITEM
+==============================================================================*/
+
+.header__item {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+}
+
+
+/*==============================================================================
+    34. NAVIGATION LINK
+==============================================================================*/
+
+.header__link {
+
+    position: relative;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 8px 0;
+
+    font-size: .94rem;
+
+    font-weight: 500;
+
+    letter-spacing: .015em;
+
+    color: var(--color-text-secondary);
+
+    text-decoration: none;
+
+    transition:
+
+        color .30s ease,
+
+        transform .30s ease,
+
+        opacity .30s ease;
+}
+
+
+/*==============================================================================
+    35. UNDERLINE FOUNDATION
+==============================================================================*/
+
+.header__link::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+
+    bottom: 0;
+
+    width: 0;
+
+    height: 2px;
+
+    border-radius: 999px;
+
+    background: var(--color-gold);
+
+    transform: translateX(-50%);
+
+    transition:
+
+        width .35s ease;
+
+}
+
+
+/*==============================================================================
+    36. LINK HOVER
+==============================================================================*/
+
+.header__link:hover {
+
+    color: var(--color-text-primary);
+
+}
+
+.header__link:hover::after {
+
+    width: 100%;
+
+}
+
+
+/*==============================================================================
+    37. ACTIVE LINK
+==============================================================================*/
+
+.header__link.is-active {
+
+    color: var(--color-text-primary);
+
+    font-weight: 600;
+
+}
+
+.header__link.is-active::after {
+
+    width: 100%;
+
+}
+
+
+/*==============================================================================
+    38. MENU SPACING
+==============================================================================*/
+
+.header__item:not(:last-child) {
+
+    margin-right: 2px;
+
+}
+
+
+/*==============================================================================
+    39. FUTURE DROPDOWN READY
+==============================================================================*/
+
+.header__item--dropdown {
+
+    position: relative;
+
+}
+
+.header__item--dropdown>.header__link {
+
+    padding-right: 18px;
+
+}
+
+.header__item--dropdown>.header__link::before {
+
+    content: "";
+
+    position: absolute;
+
+    right: 0;
+
+    top: 50%;
+
+    width: 6px;
+
+    height: 6px;
+
+    border-right: 2px solid currentColor;
+
+    border-bottom: 2px solid currentColor;
+
+    transform:
+
+        translateY(-60%) rotate(45deg);
+
+    opacity: .65;
+
+}
+
+
+/*==============================================================================
+    40. NAVIGATION PERFORMANCE
+==============================================================================*/
+
+.header__menu,
+
+.header__item,
+
+.header__link {
+
+    will-change: transform;
+
+    backface-visibility: hidden;
+
+}
+
+/*==============================================================================
+    41. UNDERLINE PREMIUM
+==============================================================================*/
+
+.header__link::after {
+
+    opacity: 0;
+
+    transform:
+        translateX(-50%) scaleX(.2);
+
+    transform-origin: center;
+
+}
+
+.header__link:hover::after,
+
+.header__link.is-active::after {
+
+    opacity: 1;
+
+    width: 100%;
+
+    transform:
+        translateX(-50%) scaleX(1);
+
+    box-shadow:
+        0 0 10px rgba(212, 175, 55, .25);
+
+}
+
+
+/*==============================================================================
+    42. PREMIUM HOVER
+==============================================================================*/
+
+.header__link:hover {
+
+    color: var(--color-text-primary);
+
+    transform: translateY(-1px);
+
+}
+
+.header__link:active {
+
+    transform: translateY(0);
+
+}
+
+
+/*==============================================================================
+    43. ACTIVE MENU
+==============================================================================*/
+
+.header__item--active .header__link {
+
+    color: var(--color-text-primary);
+
+    font-weight: 600;
+
+}
+
+.header__item--active .header__link::after {
+
+    opacity: 1;
+
+    width: 100%;
+
+    transform:
+        translateX(-50%) scaleX(1);
+
+}
+
+
+/*==============================================================================
+    44. NAVIGATION ALIGNMENT
+==============================================================================*/
+
+.header__nav {
+
+    padding-inline: 32px;
+
+}
+
+.header__menu {
+
+    min-height: 90px;
+
+}
+
+
+/*==============================================================================
+    45. FUTURE INDICATOR
+==============================================================================*/
+
+.header__indicator {
+
+    position: absolute;
+
+    left: 0;
+
+    bottom: 0;
+
+    width: 0;
+
+    height: 2px;
+
+    border-radius: 999px;
+
+    background: var(--color-gold);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition:
+
+        left .35s ease,
+
+        width .35s ease,
+
+        opacity .35s ease;
+
+}
+
+
+/*==============================================================================
+    46. FUTURE JS READY
+==============================================================================*/
+
+.header__menu.is-ready .header__indicator {
+
+    opacity: 1;
+
+}
+
+
+/*==============================================================================
+    47. NAVIGATION STATES
+==============================================================================*/
+
+.header__menu.is-disabled {
+
+    pointer-events: none;
+
+    opacity: .55;
+
+}
+
+.header__menu.is-loading {
+
+    pointer-events: none;
+
+}
+
+
+/*==============================================================================
+    48. KEYBOARD ACCESSIBILITY
+==============================================================================*/
+
+.header__link:focus-visible {
+
+    outline: none;
+
+    color: var(--color-gold);
+
+}
+
+.header__link:focus-visible::after {
+
+    opacity: 1;
+
+    width: 100%;
+
+    transform:
+        translateX(-50%) scaleX(1);
+
+}
+
+
+/*==============================================================================
+    49. REDUCED MOTION
+==============================================================================*/
+
+@media (prefers-reduced-motion:reduce) {
+
+    .header__link,
+
+    .header__link::after,
+
+    .header__indicator {
+
+        transition: none;
+
+    }
+
+}
+
+
+/*==============================================================================
+    50. NAVIGATION FOUNDATION COMPLETE
+==============================================================================*/
+
+.header__menu,
+.header__nav,
+.header__indicator {
+
+    contain: layout style;
+
+}
+
+/*==============================================================================
+    51. HEADER ACTIONS
+==============================================================================*/
+
+.header__actions {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 12px;
+
+    flex-shrink: 0;
+
+}
+
+
+/*==============================================================================
+    52. BUTTON FOUNDATION
+==============================================================================*/
+
+.header__button {
+
+    position: relative;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-width: 142px;
+
+    height: 44px;
+
+    padding: 0 24px;
+
+    border-radius: 999px;
+
+    font-size: .90rem;
+
+    font-weight: 600;
+
+    letter-spacing: .02em;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    cursor: pointer;
+
+    transition:
+
+        all .35s ease;
+
+}
+
+
+/*==============================================================================
+    53. ADMIN BUTTON
+==============================================================================*/
+
+.header__button--admin {
+
+    color: var(--color-text-primary);
+
+    background: #FFFFFF;
+
+    border: 1px solid rgba(0, 0, 0, .08);
+
+    box-shadow:
+
+        0 12px 28px rgba(0, 0, 0, .08);
+
+}
+
+
+/*==============================================================================
+    54. CUSTOMER BUTTON
+==============================================================================*/
+
+.header__button--customer {
+
+    color: #FFFFFF;
+
+    background:
+
+        linear-gradient(135deg,
+
+            #D4AF37,
+
+            #C99827);
+
+    box-shadow:
+
+        0 12px 24px rgba(212, 175, 55, .22);
+
+}
+
+
+/*==============================================================================
+    55. BUTTON ICON READY
+==============================================================================*/
+
+.header__button i {
+
+    margin-left: 10px;
+
+    font-size: .88rem;
+
+    transition:
+
+        transform .35s ease;
+
+}
+
+
+/*==============================================================================
+    56. BUTTON PERFORMANCE
+==============================================================================*/
+
+.header__button {
+
+    will-change:
+
+        transform;
+
+    backface-visibility: hidden;
+
+}
+
+
+/*==============================================================================
+    57. BUTTON TEXT
+==============================================================================*/
+
+.header__button span {
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+
+/*==============================================================================
+    58. BUTTON RIPPLE FOUNDATION
+==============================================================================*/
+
+.header__button::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        rgba(255, 255, 255, .08);
+
+    opacity: 0;
+
+    transition:
+
+        opacity .35s ease;
+
+}
+
+
+/*==============================================================================
+    59. FUTURE DROPDOWN READY
+==============================================================================*/
+
+.header__button--customer.is-authenticated {
+
+    padding-right: 20px;
+
+}
+
+
+/*==============================================================================
+    60. HEADER ACTION FOUNDATION COMPLETE
+==============================================================================*/
+
+.header__actions,
+
+.header__button {
+
+    contain:
+
+        layout style;
+
+}
+
+/*==============================================================================
+    61. BUTTON SHINE EFFECT
+==============================================================================*/
+
+.header__button::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: -120%;
+
+    width: 60%;
+
+    height: 100%;
+
+    background:
+
+        linear-gradient(120deg,
+
+            transparent,
+
+            rgba(255, 255, 255, .45),
+
+            transparent);
+
+    transform: skewX(-25deg);
+
+    transition: left .55s ease;
+
+}
+
+.header__button:hover::after {
+
+    left: 140%;
+
+}
+
+
+/*==============================================================================
+    62. ADMIN BUTTON HOVER
+==============================================================================*/
+
+.header__button--admin:hover {
+
+    background: #F8F8F8;
+
+    color: var(--color-text-primary);
+
+    border-color: rgba(0, 0, 0, .08);
+
+    transform: translateY(-2px);
+
+    box-shadow:
+
+        0 10px 24px rgba(0, 0, 0, .10);
+
+}
+
+
+/*==============================================================================
+    63. CUSTOMER BUTTON HOVER
+==============================================================================*/
+
+.header__button--customer:hover {
+
+    transform: translateY(-2px);
+
+    background:
+
+        linear-gradient(135deg,
+            #DDB648,
+            #D4AF37);
+
+    box-shadow:
+
+        0 14px 30px rgba(212, 175, 55, .24);
+
+}
+
+
+/*==============================================================================
+    64. BUTTON ACTIVE
+==============================================================================*/
+
+.header__button:active {
+
+    transform:
+
+        translateY(-1px) scale(.98);
+
+}
+
+
+/*==============================================================================
+    65. ICON HOVER
+==============================================================================*/
+
+.header__button:hover i {
+
+    transform:
+
+        translateX(3px);
+
+}
+
+
+/*==============================================================================
+    66. GOLD GLOW
+==============================================================================*/
+
+.header__button--customer {
+
+    text-shadow:
+
+        0 0 1px rgba(255, 255, 255, .25);
+
+}
+
+.header__button--customer:hover {
+
+    text-shadow:
+
+        0 0 10px rgba(255, 255, 255, .35);
+
+}
+
+
+/*==============================================================================
+    67. PREMIUM SHADOW
+==============================================================================*/
+
+.header__button--customer {
+
+    filter:
+
+        none;
+
+}
+
+.header__button--admin {
+
+    filter:
+
+        drop-shadow(0 8px 18px rgba(0, 0, 0, .08));
+
+}
+
+
+/*==============================================================================
+    68. FOCUS STATE
+==============================================================================*/
+
+.header__button:focus-visible {
+
+    outline: none;
+
+    box-shadow:
+
+        0 0 0 3px rgba(212, 175, 55, .25);
+
+}
+
+
+/*==============================================================================
+    69. AUTH READY
+==============================================================================*/
+
+.header__button--customer.is-authenticated {
+
+    min-width: 190px;
+
+}
+
+.header__button--customer.is-authenticated img {
+
+    width: 34px;
+
+    height: 34px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    margin-right: 10px;
+
+}
+
+
+/*==============================================================================
+    70. ACTIONS COMPLETE
+==============================================================================*/
+
+.header__actions {
+
+    isolation: isolate;
+
+}
+
+/*==============================================================================
+    71. MOBILE TOGGLE
+==============================================================================*/
+
+.header__toggle {
+
+    display: none;
+
+    width: 52px;
+
+    height: 52px;
+
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    position: relative;
+
+    justify-content: center;
+
+    align-items: center;
+
+    flex-direction: column;
+
+    gap: 6px;
+
+}
+
+
+/*==============================================================================
+    72. HAMBURGER LINE
+==============================================================================*/
+
+.header__toggle span {
+
+    display: block;
+
+    width: 26px;
+
+    height: 2px;
+
+    border-radius: 999px;
+
+    background: var(--color-text-primary);
+
+    transition:
+
+        transform .35s ease,
+
+        opacity .35s ease,
+
+        width .35s ease,
+
+        background .35s ease;
+
+}
+
+
+/*==============================================================================
+    73. TOGGLE HOVER
+==============================================================================*/
+
+.header__toggle:hover span {
+
+    background: var(--color-gold);
+
+}
+
+.header__toggle:hover span:nth-child(2) {
+
+    width: 20px;
+
+}
+
+
+/*==============================================================================
+    74. OPEN STATE
+==============================================================================*/
+
+.header.is-open .header__toggle span:nth-child(1) {
+
+    transform:
+
+        translateY(8px) rotate(45deg);
+
+}
+
+.header.is-open .header__toggle span:nth-child(2) {
+
+    opacity: 0;
+
+}
+
+.header.is-open .header__toggle span:nth-child(3) {
+
+    transform:
+
+        translateY(-8px) rotate(-45deg);
+
+}
+
+
+/*==============================================================================
+    75. DRAWER
+==============================================================================*/
+
+.header__drawer {
+
+    background: #FFFFFF;
+
+    box-shadow:
+
+        -15px 0 45px rgba(0, 0, 0, .10);
+
+}
+
+
+/*==============================================================================
+    76. DRAWER NAVIGATION
+==============================================================================*/
+
+.header__drawer-nav {
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+.header__drawer-menu {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 18px;
+
+}
+
+
+/*==============================================================================
+    77. DRAWER LINK
+==============================================================================*/
+
+.header__drawer-menu a {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 16px 0;
+
+    color: var(--color-text-primary);
+
+    font-size: 1rem;
+
+    font-weight: 500;
+
+    border-bottom:
+
+        1px solid rgba(0, 0, 0, .06);
+
+    transition:
+
+        all .35s ease;
+
+}
+
+
+/*==============================================================================
+    78. DRAWER LINK HOVER
+==============================================================================*/
+
+.header__drawer-menu a:hover {
+
+    color: var(--color-gold);
+
+    padding-left: 12px;
+
+}
+
+
+/*==============================================================================
+    79. DRAWER ACTIONS
+==============================================================================*/
+
+.header__drawer-actions {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 14px;
+
+    margin-top: 40px;
+
+}
+
+.header__drawer-actions .header__button {
+
+    width: 100%;
+
+}
+
+
+/*==============================================================================
+    80. OVERLAY
+==============================================================================*/
+
+.header__overlay {
+
+    backdrop-filter: blur(4px);
+
+    -webkit-backdrop-filter: blur(4px);
+
+}
+
+
+/*==============================================================================
+    81. DRAWER ANIMATION
+==============================================================================*/
+
+.header__drawer {
+
+    transition:
+
+        right .45s cubic-bezier(.22, .61, .36, 1);
+
+}
+
+
+/*==============================================================================
+    82. DRAWER SCROLL
+==============================================================================*/
+
+.header__drawer {
+
+    overscroll-behavior: contain;
+
+}
+
+
+/*==============================================================================
+    83. JS FOUNDATION
+==============================================================================*/
+
+.header__drawer,
+
+.header__overlay,
+
+.header__toggle {
+
+    will-change:
+
+        transform;
+
+}
+
+
+/*==============================================================================
+    84. MOBILE FOUNDATION
+==============================================================================*/
+
+@media (max-width:992px) {
+
+    .header__toggle {
+
+        display: flex;
+
+    }
+
+    .header__nav {
+
+        display: none;
+
+    }
+
+    .header__actions {
+
+        display: none;
+
+    }
+
+}
+
+/*==============================================================================
+    HEADER PREMIUM MICRO INTERACTION
+==============================================================================*/
+
+.header__menu:hover .header__link {
+
+    opacity: .65;
+
+}
+
+.header__menu:hover .header__link:hover {
+
+    opacity: 1;
+
+}
+/*==============================================================================
+    PREMIUM GLASS
+==============================================================================*/
+
+.header.is-scrolled{
+
+    overflow:hidden;
+
+}
+/* 
+.header.is-scrolled::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        linear-gradient(
+
+            180deg,
+
+            rgba(255,255,255,.18),
+
+            rgba(255,255,255,0)
+
+        );
+
+    pointer-events:none;
+
+} */
+.header:not(.is-scrolled){
+
+    border-bottom-color:transparent;
+
+}
+/*==============================================================================
+    HEADER PHASE D
+    RESPONSIVE • PERFORMANCE • FINAL POLISH
+==============================================================================*/
+
+
+/*==============================================================================
+    01. LARGE DESKTOP
+==============================================================================*/
+
+@media (min-width:1600px){
+
+    .header__container{
+
+        max-width:1440px;
+
+    }
+
+}
+
+
+/*==============================================================================
+    02. DESKTOP
+==============================================================================*/
+
+@media (max-width:1400px){
+
+    .header__nav{
+
+        padding-inline:24px;
+
+    }
+
+}
+
+
+/*==============================================================================
+    03. LAPTOP
+==============================================================================*/
+
+@media (max-width:1200px){
+
+    .header__wrapper{
+
+        height:74px;
+
+    }
+
+    .header__menu{
+
+        gap:26px;
+
+    }
+
+    .header__actions{
+
+        gap:10px;
+
+    }
+
+}
+
+
+/*==============================================================================
+    04. TABLET
+==============================================================================*/
+
+@media (max-width:992px){
+
+    .header{
+
+        backdrop-filter:none;
+
+        -webkit-backdrop-filter:none;
+
+    }
+
+    .header__wrapper{
+
+        height:72px;
+
+    }
+
+    .header__nav{
+
+        position:fixed;
+
+        inset:72px 0 0 auto;
+
+        width:320px;
+
+        height:calc(100vh - 72px);
+
+        padding:32px;
+
+        background:#FFFFFF;
+
+        box-shadow:
+
+            -10px 0 35px rgba(15,23,42,.08);
+
+        transform:translateX(100%);
+
+        transition:transform .35s ease;
+
+    }
+
+    .header.is-open .header__nav{
+
+        transform:translateX(0);
+
+    }
+
+    .header__menu{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:24px;
+
+    }
+
+    .header__actions{
+
+        margin-top:32px;
+
+        width:100%;
+
+        flex-direction:column;
+
+    }
+
+    .header__button{
+
+        width:100%;
+
+    }
+
+}
+
+
+/*==============================================================================
+    05. MOBILE
+==============================================================================*/
+
+@media (max-width:768px){
+
+    .header__container{
+
+        padding-inline:18px;
+
+    }
+
+    .header__logo-title{
+
+        font-size:.95rem;
+
+    }
+
+    .header__logo-subtitle{
+
+        display:none;
+
+    }
+
+}
+
+
+/*==============================================================================
+    06. SMALL MOBILE
+==============================================================================*/
+
+@media (max-width:480px){
+
+    .header__wrapper{
+
+        height:68px;
+
+    }
+
+    .header__logo-image{
+
+        width:40px;
+
+        height:40px;
+
+    }
+
+}
+
+
+/*==============================================================================
+    07. ACCESSIBILITY
+==============================================================================*/
+
+.header a:focus-visible,
+
+.header button:focus-visible{
+
+    outline:3px solid rgba(212,175,55,.35);
+
+    outline-offset:4px;
+
+}
+
+
+/*==============================================================================
+    08. REDUCED MOTION
+==============================================================================*/
+
+@media (prefers-reduced-motion:reduce){
+
+    .header *{
+
+        animation:none !important;
+
+        transition:none !important;
+
+        scroll-behavior:auto !important;
+
+    }
+
+}
+
+
+/*==============================================================================
+    09. GPU OPTIMIZATION
+==============================================================================*/
+
+.header,
+
+.header__wrapper,
+
+.header__button,
+
+.header__logo,
+
+.header__nav{
+
+    transform:translateZ(0);
+
+    backface-visibility:hidden;
+
+    will-change:transform;
+
+}
+
+
+/*==============================================================================
+    10. IMAGE
+==============================================================================*/
+
+.header img{
+
+    user-select:none;
+
+    -webkit-user-drag:none;
+
+}
+
+
+/*==============================================================================
+    11. CLEANUP
+==============================================================================*/
+
+.header *{
+
+    box-sizing:border-box;
+
+}
+
+.header a{
+
+    text-decoration:none;
+
+}
+
+.header ul{
+
+    margin:0;
+
+    padding:0;
+
+    list-style:none;
+
+}
+
+
+/*==============================================================================
+    END HEADER
+==============================================================================*/

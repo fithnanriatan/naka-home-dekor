@@ -1,0 +1,443 @@
+/* ===========================================================
+   NAKA HOME DEKOR
+   BREADCRUMB
+   Premium Version 2.0
+   Sprint 2 - Part 2 - Phase 5A
+   =========================================================== */
+
+
+/* ===========================================================
+   1. BREADCRUMB
+   =========================================================== */
+
+.breadcrumb{
+
+    display:flex;
+
+    align-items:center;
+
+    flex-wrap:wrap;
+
+    gap:12px;
+
+    margin:0;
+
+    padding:0;
+
+    list-style:none;
+
+}
+
+
+/* ===========================================================
+   2. ITEM
+   =========================================================== */
+
+.breadcrumb__item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+
+/* ===========================================================
+   3. LINK
+   =========================================================== */
+
+.breadcrumb__link{
+
+    position:relative;
+
+    display:inline-flex;
+
+    align-items:center;
+
+    text-decoration:none;
+
+    color:#7A7A7A;
+
+    font-size:.95rem;
+
+    font-weight:500;
+
+    transition:all .35s ease;
+
+}
+
+
+/* ===========================================================
+   4. HOVER
+   =========================================================== */
+
+.breadcrumb__link:hover{
+
+    color:var(--color-gold);
+
+}
+
+.breadcrumb__link::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:-3px;
+
+    width:0;
+
+    height:2px;
+
+    background:var(--color-gold);
+
+    transition:width .35s ease;
+
+}
+
+.breadcrumb__link:hover::after{
+
+    width:100%;
+
+}
+
+
+/* ===========================================================
+   5. CURRENT
+   =========================================================== */
+
+.breadcrumb__item--active .breadcrumb__link{
+
+    color:#111111;
+
+    font-weight:600;
+
+    pointer-events:none;
+
+}
+
+
+/* ===========================================================
+   6. DIVIDER
+   =========================================================== */
+
+.breadcrumb__divider{
+
+    color:#C8C8C8;
+
+    font-size:.9rem;
+
+    user-select:none;
+
+}
+
+
+/* ===========================================================
+   7. ICON
+   =========================================================== */
+
+.breadcrumb__icon{
+
+    font-size:.9rem;
+
+    color:#C8C8C8;
+
+}
+
+
+/* ===========================================================
+   8. BACKGROUND
+   =========================================================== */
+
+.breadcrumb--glass{
+
+    display:inline-flex;
+
+    padding:12px 20px;
+
+    border-radius:999px;
+
+    background:rgba(255,255,255,.88);
+
+    backdrop-filter:blur(18px);
+
+    box-shadow:
+
+        0 12px 30px rgba(0,0,0,.08);
+
+}
+
+
+/* ===========================================================
+   9. SHADOW
+   =========================================================== */
+
+.breadcrumb{
+
+    transition:all .35s ease;
+
+}
+
+.breadcrumb:hover{
+
+    box-shadow:
+
+        0 18px 35px rgba(0,0,0,.08);
+
+}
+
+
+/* ===========================================================
+   10. PERFORMANCE
+   =========================================================== */
+
+.breadcrumb,
+
+.breadcrumb__link{
+
+    backface-visibility:hidden;
+
+    will-change:transform;
+
+}
+/* ===========================================================
+   11. GOLD GLOW EFFECT
+   =========================================================== */
+
+.breadcrumb__link:hover{
+
+    text-shadow:
+
+        0 0 10px rgba(212,175,55,.18);
+
+}
+
+.breadcrumb__item--active .breadcrumb__link{
+
+    text-shadow:
+
+        0 0 8px rgba(212,175,55,.12);
+
+}
+
+
+/* ===========================================================
+   12. ACTIVE INDICATOR
+   =========================================================== */
+
+.breadcrumb__item--active .breadcrumb__link::after{
+
+    width:100%;
+
+    background:linear-gradient(
+
+        90deg,
+
+        var(--color-gold),
+
+        #E7C15D
+
+    );
+
+}
+
+
+/* ===========================================================
+   13. GLASS HOVER
+   =========================================================== */
+
+.breadcrumb--glass:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+
+        0 18px 40px rgba(0,0,0,.10);
+
+}
+
+
+/* ===========================================================
+   14. DARK VARIANT
+   =========================================================== */
+
+.breadcrumb--dark{
+
+    background:rgba(17,17,17,.82);
+
+    backdrop-filter:blur(18px);
+
+}
+
+.breadcrumb--dark .breadcrumb__link{
+
+    color:rgba(255,255,255,.72);
+
+}
+
+.breadcrumb--dark .breadcrumb__link:hover{
+
+    color:var(--color-gold);
+
+}
+
+.breadcrumb--dark .breadcrumb__item--active .breadcrumb__link{
+
+    color:#FFFFFF;
+
+}
+
+.breadcrumb--dark .breadcrumb__divider{
+
+    color:rgba(255,255,255,.32);
+
+}
+
+
+/* ===========================================================
+   15. WHITE VARIANT
+   =========================================================== */
+
+.breadcrumb--white{
+
+    background:#FFFFFF;
+
+    border:1px solid rgba(0,0,0,.05);
+
+}
+
+
+/* ===========================================================
+   16. RESPONSIVE TABLET
+   =========================================================== */
+
+@media (max-width:992px){
+
+    .breadcrumb{
+
+        gap:10px;
+
+    }
+
+    .breadcrumb__item{
+
+        gap:10px;
+
+    }
+
+    .breadcrumb__link{
+
+        font-size:.9rem;
+
+    }
+
+}
+
+
+/* ===========================================================
+   17. RESPONSIVE MOBILE
+   =========================================================== */
+
+@media (max-width:768px){
+
+    .breadcrumb{
+
+        gap:8px;
+
+    }
+
+    .breadcrumb__item{
+
+        gap:8px;
+
+    }
+
+    .breadcrumb__link{
+
+        font-size:.84rem;
+
+    }
+
+    .breadcrumb--glass{
+
+        padding:10px 16px;
+
+    }
+
+}
+
+
+/* ===========================================================
+   18. SMALL MOBILE
+   =========================================================== */
+
+@media (max-width:480px){
+
+    .breadcrumb{
+
+        gap:6px;
+
+    }
+
+    .breadcrumb__item{
+
+        gap:6px;
+
+    }
+
+    .breadcrumb__link{
+
+        font-size:.78rem;
+
+    }
+
+    .breadcrumb__divider{
+
+        font-size:.75rem;
+
+    }
+
+}
+
+
+/* ===========================================================
+   19. ACCESSIBILITY
+   =========================================================== */
+
+.breadcrumb__link:focus-visible{
+
+    outline:3px solid rgba(212,175,55,.35);
+
+    outline-offset:4px;
+
+    border-radius:4px;
+
+}
+
+
+/* ===========================================================
+   20. REDUCED MOTION
+   =========================================================== */
+
+@media (prefers-reduced-motion: reduce){
+
+    .breadcrumb,
+
+    .breadcrumb__link,
+
+    .breadcrumb__link::after{
+
+        transition:none;
+
+    }
+
+}
+
+
+/* ===========================================================
+   21. END OF FILE
+   =========================================================== */

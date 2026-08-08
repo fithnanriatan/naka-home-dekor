@@ -1,0 +1,603 @@
+/* ===========================================================
+   NAKA HOME DEKOR
+   Premium Marquee Services
+   Sprint 3.2
+=========================================================== */
+
+/* ===========================================================
+   Section
+=========================================================== */
+
+.trusted{
+
+    position:relative;
+
+    overflow:hidden;
+
+    background:#16372D;
+
+    padding:18px 0;
+
+}
+
+/* ===========================================================
+   Wrapper
+=========================================================== */
+
+.trusted__wrapper{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:14px;
+
+    position:relative;
+
+}
+
+/* ===========================================================
+   Marquee
+=========================================================== */
+
+.trusted__marquee{
+
+    position:relative;
+
+    overflow:hidden;
+
+    white-space:nowrap;
+
+}
+
+/* ===========================================================
+   Track
+=========================================================== */
+
+.trusted__track{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:38px;
+
+    width:max-content;
+
+}
+
+/* ===========================================================
+   Item
+=========================================================== */
+
+.trusted__item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    flex-shrink:0;
+
+}
+
+/* ===========================================================
+   Icon
+=========================================================== */
+
+.trusted__icon{
+
+    color:#D4AF37;
+
+    font-size:18px;
+
+    line-height:1;
+
+}
+
+/* ===========================================================
+   Text
+=========================================================== */
+
+.trusted__text{
+
+    color:#ffffff;
+
+    font-size:22px;
+
+    font-weight:600;
+
+    letter-spacing:.3px;
+
+    transition:.35s;
+
+}
+
+.trusted__item:hover .trusted__text{
+
+    color:#D4AF37;
+
+}
+
+/* ===========================================================
+   Divider
+=========================================================== */
+
+.trusted__item::after{
+
+    content:"";
+
+    width:7px;
+
+    height:7px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.25);
+
+    margin-left:26px;
+
+}
+
+/* ===========================================================
+   Remove Last Divider
+=========================================================== */
+
+.trusted__item:last-child::after{
+
+    display:none;
+
+}
+/* ===========================================================
+   Premium Glow
+=========================================================== */
+
+.trusted::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:-150px;
+
+    top:-80px;
+
+    width:260px;
+
+    height:260px;
+
+    border-radius:50%;
+
+    background:rgba(212,175,55,.10);
+
+    filter:blur(90px);
+
+}
+
+.trusted::after{
+
+    content:"";
+
+    position:absolute;
+
+    right:-120px;
+
+    bottom:-120px;
+
+    width:240px;
+
+    height:240px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.05);
+
+    filter:blur(100px);
+
+}
+/* ===========================================================
+   Infinite Marquee Animation
+=========================================================== */
+
+.trusted__track{
+
+    animation: marqueeLeft 35s linear infinite;
+
+    will-change: transform;
+
+}
+
+/* ===========================================================
+   Reverse Track
+=========================================================== */
+
+.trusted__marquee--reverse .trusted__track{
+
+    animation: marqueeRight 35s linear infinite;
+
+}
+
+/* ===========================================================
+   Left Animation
+=========================================================== */
+
+@keyframes marqueeLeft{
+
+    from{
+
+        transform:translateX(0);
+
+    }
+
+    to{
+
+        transform:translateX(-50%);
+
+    }
+
+}
+
+/* ===========================================================
+   Right Animation
+=========================================================== */
+
+@keyframes marqueeRight{
+
+    from{
+
+        transform:translateX(-50%);
+
+    }
+
+    to{
+
+        transform:translateX(0);
+
+    }
+
+}
+
+/* ===========================================================
+   Cursor
+=========================================================== */
+
+.trusted__item{
+
+    cursor:default;
+
+}
+/* ===========================================================
+   Hover Animation
+=========================================================== */
+
+.trusted__item{
+
+    transition:all .35s ease;
+
+}
+
+.trusted__item:hover{
+
+    transform:translateY(-3px);
+
+}
+
+.trusted__item:hover .trusted__icon{
+
+    color:#FFD76A;
+
+    transform:rotate(180deg);
+
+}
+
+.trusted__icon{
+
+    transition:all .35s ease;
+
+}
+/* ===========================================================
+   Gradient Fade Left
+=========================================================== */
+
+.trusted__marquee::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    top:0;
+
+    width:120px;
+
+    height:100%;
+
+    z-index:5;
+
+    pointer-events:none;
+
+    background:
+
+        linear-gradient(
+
+            to right,
+
+            #16372D,
+
+            rgba(22,55,45,0)
+
+        );
+
+}
+
+/* ===========================================================
+   Gradient Fade Right
+=========================================================== */
+
+.trusted__marquee::after{
+
+    content:"";
+
+    position:absolute;
+
+    right:0;
+
+    top:0;
+
+    width:120px;
+
+    height:100%;
+
+    z-index:5;
+
+    pointer-events:none;
+
+    background:
+
+        linear-gradient(
+
+            to left,
+
+            #16372D,
+
+            rgba(22,55,45,0)
+
+        );
+
+}
+/* ===========================================================
+   Performance
+=========================================================== */
+
+.trusted__track{
+
+    backface-visibility:hidden;
+
+    transform:translateZ(0);
+
+}
+/* ===========================================================
+   Sprint 3.4
+   Responsive
+=========================================================== */
+
+/* ===========================================================
+   Large Desktop
+=========================================================== */
+
+@media (max-width:1400px){
+
+    .trusted__text{
+
+        font-size:20px;
+
+    }
+
+}
+
+/* ===========================================================
+   Laptop
+=========================================================== */
+
+@media (max-width:1200px){
+
+    .trusted{
+
+        padding:16px 0;
+
+    }
+
+    .trusted__track{
+
+        gap:32px;
+
+    }
+
+    .trusted__text{
+
+        font-size:19px;
+
+    }
+
+    .trusted__icon{
+
+        font-size:17px;
+
+    }
+
+}
+
+/* ===========================================================
+   Tablet
+=========================================================== */
+
+@media (max-width:992px){
+
+    .trusted{
+
+        padding:14px 0;
+
+    }
+
+    .trusted__wrapper{
+
+        gap:10px;
+
+    }
+
+    .trusted__track{
+
+        gap:28px;
+
+    }
+
+    .trusted__text{
+
+        font-size:17px;
+
+    }
+
+    .trusted__icon{
+
+        font-size:16px;
+
+    }
+
+    .trusted__item::after{
+
+        width:6px;
+
+        height:6px;
+
+        margin-left:18px;
+
+    }
+
+}
+
+/* ===========================================================
+   Mobile
+=========================================================== */
+
+@media (max-width:768px){
+
+    .trusted{
+
+        padding:12px 0;
+
+    }
+
+    .trusted__wrapper{
+
+        gap:8px;
+
+    }
+
+    .trusted__track{
+
+        gap:22px;
+
+    }
+
+    .trusted__text{
+
+        font-size:15px;
+
+        font-weight:600;
+
+    }
+
+    .trusted__icon{
+
+        font-size:15px;
+
+    }
+
+    .trusted__marquee::before,
+
+    .trusted__marquee::after{
+
+        width:70px;
+
+    }
+
+}
+
+/* ===========================================================
+   Small Mobile
+=========================================================== */
+
+@media (max-width:576px){
+
+    .trusted{
+
+        padding:10px 0;
+
+    }
+
+    .trusted__wrapper{
+
+        gap:6px;
+
+    }
+
+    .trusted__track{
+
+        gap:18px;
+
+    }
+
+    .trusted__item{
+
+        gap:8px;
+
+    }
+
+    .trusted__text{
+
+        font-size:14px;
+
+    }
+
+    .trusted__icon{
+
+        font-size:14px;
+
+    }
+
+    .trusted__item::after{
+
+        width:5px;
+
+        height:5px;
+
+        margin-left:14px;
+
+    }
+
+    .trusted__marquee::before,
+
+    .trusted__marquee::after{
+
+        width:40px;
+
+    }
+
+}
+/* ===========================================================
+   Reduce Motion
+=========================================================== */
+
+@media (prefers-reduced-motion: reduce){
+
+    .trusted__track{
+
+        animation:none;
+
+        transform:none;
+
+    }
+
+}

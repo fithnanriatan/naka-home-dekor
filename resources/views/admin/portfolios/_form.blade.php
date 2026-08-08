@@ -1,13 +1,20 @@
 @php $isEdit = filled($portfolio); @endphp
 
-@if ($errors->has('images') || $errors->has('cover_index'))
-    <div class="alert alert-danger">
-        @error('images')
-            {{ $message }}<br>
-        @enderror
-        @error('cover_index')
-            {{ $message }}
-        @enderror
+@if ($errors->any() && ($errors->has('images') || $errors->has('images.*') || $errors->has('cover_index')))
+    <div class="alert alert-danger mb-3">
+        <ul class="mb-0 ps-3">
+            @foreach ($errors->get('images') as $message)
+                <li>{{ $message }}</li>
+            @endforeach
+            @foreach ($errors->get('images.*') as $messages)
+                @foreach ((array) $messages as $message)
+                    <li>{{ $message }}</li>
+                @endforeach
+            @endforeach
+            @foreach ($errors->get('cover_index') as $message)
+                <li>{{ $message }}</li>
+            @endforeach
+        </ul>
     </div>
 @endif
 
@@ -57,13 +64,40 @@
                     @enderror
                 </div>
 
+                <div class="row g-3 mb-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Klien (opsional)</label>
+                        <input type="text" name="client_name" class="form-control @error('client_name') is-invalid @enderror"
+                            value="{{ old('client_name', $portfolio?->client_name) }}" placeholder="Contoh: Bpk. Hendra">
+                        @error('client_name')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Lokasi (opsional)</label>
+                        <input type="text" name="location" class="form-control @error('location') is-invalid @enderror"
+                            value="{{ old('location', $portfolio?->location) }}" placeholder="Contoh: BSD City, Tangerang">
+                        @error('location')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Selesai (opsional)</label>
+                        <input type="text" name="completed_at" class="form-control @error('completed_at') is-invalid @enderror"
+                            value="{{ old('completed_at', $portfolio?->completed_at) }}" placeholder="Contoh: Mei 2024">
+                        @error('completed_at')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+                </div>
+
                 <div class="row g-3">
                     <div class="col-md-6">
                         <label class="form-label">Kategori</label>
                         <input type="text" name="category"
                             class="form-control @error('category') is-invalid @enderror"
                             value="{{ old('category', $portfolio?->category) }}"
-                            placeholder="Contoh: Rak, Lemari, Plafon">
+                            placeholder="Contoh: Kitchen Set, Bedroom">
                         @error('category')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -316,6 +350,11 @@
         // Kalau belum ada gambar sama sekali (create baru), langsung sediakan 1 slot kosong.
         if (existingImages.length === 0) {
             addEmptySlot();
+        }
+
+        // Trigger gallery jika project sudah terpilih
+        if (document.getElementById('projectSelect').value) {
+            document.getElementById('projectSelect').dispatchEvent(new Event('change'));
         }
     </script>
 @endpush

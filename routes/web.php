@@ -11,6 +11,9 @@ use App\Http\Controllers\Admin\ProjectPaymentController;
 use App\Http\Controllers\Admin\ProjectProgressController;
 use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\ServiceController;
+use App\Http\Controllers\Frontend\HomeController;
+use App\Http\Controllers\Frontend\PortfolioApiController;
+use App\Http\Controllers\Frontend\ServiceFrontendController;
 use App\Http\Controllers\ProfileController;
 use App\Models\Project;
 use App\Models\User;
@@ -18,15 +21,23 @@ use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| Landing page (publik)
+| Landing page & Detail Layanan (publik)
 |--------------------------------------------------------------------------
-| Query ke Service/Portfolio/Review langsung dari controller ini nanti
-| akan ditambahkan pada modul landing page.
 */
 
-Route::get('/', function () {
-    return view('welcome'); // sementara pakai view bawaan, diganti saat modul landing dikerjakan
-})->name('home');
+Route::get('/', [HomeController::class, 'index'])
+    ->name('home');
+
+Route::get('/layanan/{service}', [ServiceFrontendController::class, 'show'])
+    ->name('services.show');
+
+/*
+|--------------------------------------------------------------------------
+| API publik untuk landing page (dikonsumsi oleh assets/js/modules/portfolio.js)
+|--------------------------------------------------------------------------
+*/
+Route::get('/api/portfolio', [PortfolioApiController::class, 'index'])
+    ->name('api.portfolio.index');
 
 require __DIR__ . '/auth.php';
 

@@ -1,0 +1,105 @@
+/**
+ * ============================================================
+ * NAKA HOME DEKOR
+ * Responsive Overrides (Starter)
+ * ============================================================
+ *
+ * File       : responsive.css
+ * Description:
+ * File ini sebelumnya tidak ada di project (menyebabkan 404).
+ * Isinya baseline umum untuk penyesuaian ukuran container,
+ * spacing section, dan tipografi di beberapa breakpoint utama.
+ *
+ * Sebagian besar komponen (portfolio, stats, dll) sudah punya
+ * @media rule sendiri di file section masing-masing. File ini
+ * hanya menangani hal-hal umum yang belum dicover di sana.
+ * Silakan sesuaikan/lengkapi sesuai kebutuhan desain kamu.
+ *
+ * ============================================================
+ */
+
+/* ============================================================
+ * >= 1200px (Desktop besar)
+ * ============================================================
+ */
+
+@media (max-width: 1200px) {
+
+    .container {
+        max-width: 960px;
+    }
+
+}
+
+/* ============================================================
+ * >= 992px (Tablet landscape / laptop kecil)
+ * ============================================================
+ */
+
+@media (max-width: 992px) {
+
+    .container {
+        max-width: 720px;
+    }
+
+    section.section {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+}
+
+/* ============================================================
+ * >= 768px (Tablet portrait)
+ * ============================================================
+ */
+
+@media (max-width: 768px) {
+
+    .container {
+        max-width: 100%;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    section.section {
+        padding-top: 48px;
+        padding-bottom: 48px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+}
+
+/* ============================================================
+ * >= 576px (Mobile)
+ * ============================================================
+ */
+
+@media (max-width: 576px) {
+
+    .container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    section.section {
+        padding-top: 36px;
+        padding-bottom: 36px;
+    }
+
+    h1 {
+        font-size: 1.75rem;
+    }
+
+    h2 {
+        font-size: 1.35rem;
+    }
+
+}

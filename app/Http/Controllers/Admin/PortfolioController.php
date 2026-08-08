@@ -44,6 +44,9 @@ class PortfolioController extends Controller
                 'project_id' => $validated['project_id'] ?? null,
                 'title' => $validated['title'],
                 'description' => $validated['description'] ?? null,
+                'client_name' => $validated['client_name'] ?? null,
+                'location' => $validated['location'] ?? null,
+                'completed_at' => $validated['completed_at'] ?? null,
                 'category' => $validated['category'] ?? null,
                 'is_featured' => $request->boolean('is_featured'),
                 'is_active' => $request->boolean('is_active'),
@@ -77,6 +80,9 @@ class PortfolioController extends Controller
                 'project_id' => $validated['project_id'] ?? null,
                 'title' => $validated['title'],
                 'description' => $validated['description'] ?? null,
+                'client_name' => $validated['client_name'] ?? null,
+                'location' => $validated['location'] ?? null,
+                'completed_at' => $validated['completed_at'] ?? null,
                 'category' => $validated['category'] ?? null,
                 'is_featured' => $request->boolean('is_featured'),
                 'is_active' => $request->boolean('is_active'),
@@ -114,7 +120,10 @@ class PortfolioController extends Controller
         $files = $request->file('images', []);
         $coverIndex = (string) $request->input('cover_index');
 
-        foreach ($rows as $index => $row) {
+        $allIndexes = array_unique(array_merge(array_keys($rows), array_keys($files)));
+
+        foreach ($allIndexes as $index) {
+            $row = $rows[$index] ?? [];
             $remove = ! empty($row['remove']);
             $type = in_array($row['type'] ?? null, ['before', 'after'], true) ? $row['type'] : null;
             $isCover = (string) $index === $coverIndex;

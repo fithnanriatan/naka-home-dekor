@@ -1,0 +1,1022 @@
+/* ===========================================================
+   NAKA HOME DEKOR
+   Premium Navbar
+   Sprint 1.2 - Part 1
+=========================================================== */
+
+/* ===========================================================
+   Header
+=========================================================== */
+
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+
+    transition: all .35s ease;
+}
+
+/* ===========================================================
+   Navbar
+=========================================================== */
+
+.navbar {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 90px;
+
+    transition: all .35s ease;
+
+}
+
+/* ===========================================================
+   Logo
+=========================================================== */
+
+.navbar__logo {
+
+    display: flex;
+    align-items: center;
+
+    text-decoration: none;
+
+    flex-shrink: 0;
+
+}
+
+.navbar__logo img {
+
+    height: 48px;
+    width: auto;
+
+    display: block;
+
+    transition: .35s;
+
+}
+
+.navbar__logo:hover img{
+
+    transform: scale(1.04);
+
+}
+
+/* ===========================================================
+   Container
+=========================================================== */
+
+.site-header .container{
+
+    max-width: 1320px;
+
+    margin: auto;
+
+    padding-left: 20px;
+
+    padding-right: 20px;
+
+}
+
+/* ===========================================================
+   Glass Effect
+=========================================================== */
+
+.site-header{
+
+    background: rgba(255,255,255,.08);
+
+    backdrop-filter: blur(16px);
+
+    -webkit-backdrop-filter: blur(16px);
+
+    border-bottom:1px solid rgba(255,255,255,.15);
+
+}
+
+/* ===========================================================
+   Sticky Effect
+=========================================================== */
+
+.site-header.scrolled{
+
+    background:#ffffff;
+
+    box-shadow:
+
+        0 10px 30px rgba(0,0,0,.08);
+
+    border-bottom:
+
+        1px solid rgba(0,0,0,.05);
+
+}
+
+/* ===========================================================
+   Transition
+=========================================================== */
+
+.site-header,
+.navbar,
+.navbar__logo img{
+
+    transition:
+
+        all .35s ease;
+
+}
+/* ===========================================================
+   Desktop Navigation
+=========================================================== */
+
+.navbar__menu{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    flex:1;
+
+    margin:0 48px;
+
+}
+
+.navbar__nav{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:36px;
+
+    list-style:none;
+
+    margin:0;
+
+    padding:0;
+
+}
+
+/* ===========================================================
+   Navigation Item
+=========================================================== */
+
+.navbar__item{
+
+    position:relative;
+
+}
+
+/* ===========================================================
+   Navigation Link
+=========================================================== */
+
+.navbar__link{
+
+    position:relative;
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-decoration:none;
+
+    font-size:15px;
+
+    font-weight:500;
+
+    color:#1E293B;
+
+    padding:10px 0;
+
+    transition:all .35s ease;
+
+}
+
+/* ===========================================================
+   Hover
+=========================================================== */
+
+.navbar__link:hover{
+
+    color:#B88E2F;
+
+}
+
+/* ===========================================================
+   Active
+=========================================================== */
+
+.navbar__link.active{
+
+    color:#B88E2F;
+
+}
+
+/* ===========================================================
+   Underline Animation
+=========================================================== */
+
+.navbar__link::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:-6px;
+
+    width:0;
+
+    height:2px;
+
+    background:#B88E2F;
+
+    border-radius:20px;
+
+    transform:translateX(-50%);
+
+    transition:all .35s ease;
+
+}
+
+.navbar__link:hover::after,
+
+.navbar__link.active::after{
+
+    width:100%;
+
+}
+
+/* ===========================================================
+   Small Indicator
+=========================================================== */
+
+.navbar__link.active::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:-10px;
+
+    left:50%;
+
+    width:6px;
+
+    height:6px;
+
+    border-radius:50%;
+
+    background:#B88E2F;
+
+    transform:translateX(-50%);
+
+}
+
+/* ===========================================================
+   Navigation Animation
+=========================================================== */
+
+.navbar__item{
+
+    transition:transform .3s ease;
+
+}
+
+.navbar__item:hover{
+
+    transform:translateY(-2px);
+
+}
+
+/* ===========================================================
+   Focus Accessibility
+=========================================================== */
+
+.navbar__link:focus-visible{
+
+    outline:2px solid #B88E2F;
+
+    outline-offset:6px;
+
+    border-radius:4px;
+
+}
+/* ===========================================================
+   Desktop Navigation
+=========================================================== */
+
+.navbar__menu{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    flex:1;
+
+    margin:0 48px;
+
+}
+
+.navbar__nav{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:36px;
+
+    list-style:none;
+
+    margin:0;
+
+    padding:0;
+
+}
+
+/* ===========================================================
+   Navigation Item
+=========================================================== */
+
+.navbar__item{
+
+    position:relative;
+
+}
+
+/* ===========================================================
+   Navigation Link
+=========================================================== */
+
+.navbar__link{
+
+    position:relative;
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-decoration:none;
+
+    font-size:15px;
+
+    font-weight:500;
+
+    color:#1E293B;
+
+    padding:10px 0;
+
+    transition:all .35s ease;
+
+}
+
+/* ===========================================================
+   Hover
+=========================================================== */
+
+.navbar__link:hover{
+
+    color:#B88E2F;
+
+}
+
+/* ===========================================================
+   Active
+=========================================================== */
+
+.navbar__link.active{
+
+    color:#B88E2F;
+
+}
+
+/* ===========================================================
+   Underline Animation
+=========================================================== */
+
+.navbar__link::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:-6px;
+
+    width:0;
+
+    height:2px;
+
+    background:#B88E2F;
+
+    border-radius:20px;
+
+    transform:translateX(-50%);
+
+    transition:all .35s ease;
+
+}
+
+.navbar__link:hover::after,
+
+.navbar__link.active::after{
+
+    width:100%;
+
+}
+
+/* ===========================================================
+   Small Indicator
+=========================================================== */
+
+.navbar__link.active::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:-10px;
+
+    left:50%;
+
+    width:6px;
+
+    height:6px;
+
+    border-radius:50%;
+
+    background:#B88E2F;
+
+    transform:translateX(-50%);
+
+}
+
+/* ===========================================================
+   Navigation Animation
+=========================================================== */
+
+.navbar__item{
+
+    transition:transform .3s ease;
+
+}
+
+.navbar__item:hover{
+
+    transform:translateY(-2px);
+
+}
+
+/* ===========================================================
+   Focus Accessibility
+=========================================================== */
+
+.navbar__link:focus-visible{
+
+    outline:2px solid #B88E2F;
+
+    outline-offset:6px;
+
+    border-radius:4px;
+
+}
+/* ===========================================================
+   Mobile Toggle Button
+=========================================================== */
+
+.navbar__toggle{
+
+    display:none;
+
+    width:48px;
+
+    height:48px;
+
+    border:none;
+
+    background:transparent;
+
+    cursor:pointer;
+
+    position:relative;
+
+    padding:0;
+
+}
+
+.navbar__toggle span{
+
+    position:absolute;
+
+    left:50%;
+
+    width:24px;
+
+    height:2px;
+
+    background:#1E293B;
+
+    border-radius:999px;
+
+    transition:all .35s ease;
+
+    transform:translateX(-50%);
+
+}
+
+.navbar__toggle span:nth-child(1){
+
+    top:15px;
+
+}
+
+.navbar__toggle span:nth-child(2){
+
+    top:23px;
+
+}
+
+.navbar__toggle span:nth-child(3){
+
+    top:31px;
+
+}
+
+/* ===========================================================
+   Hamburger Active
+=========================================================== */
+
+.navbar__toggle.active span:nth-child(1){
+
+    transform:
+        translateX(-50%)
+        rotate(45deg);
+
+    top:23px;
+
+}
+
+.navbar__toggle.active span:nth-child(2){
+
+    opacity:0;
+
+}
+
+.navbar__toggle.active span:nth-child(3){
+
+    transform:
+        translateX(-50%)
+        rotate(-45deg);
+
+    top:23px;
+
+}
+
+/* ===========================================================
+   Mobile Menu
+=========================================================== */
+
+@media (max-width:991px){
+
+    .navbar__menu{
+
+        position:fixed;
+
+        top:0;
+
+        right:-100%;
+
+        width:320px;
+
+        height:100vh;
+
+        background:#ffffff;
+
+        display:flex;
+
+        flex-direction:column;
+
+        justify-content:flex-start;
+
+        align-items:flex-start;
+
+        padding:120px 40px;
+
+        transition:.4s ease;
+
+        box-shadow:
+
+            -10px 0 40px rgba(0,0,0,.08);
+
+        margin:0;
+
+        z-index:1100;
+
+    }
+
+    .navbar__menu.active{
+
+        right:0;
+
+    }
+
+    .navbar__nav{
+
+        width:100%;
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:22px;
+
+    }
+
+    .navbar__item{
+
+        width:100%;
+
+    }
+
+    .navbar__link{
+
+        width:100%;
+
+        font-size:17px;
+
+        padding:10px 0;
+
+    }
+
+}
+
+/* ===========================================================
+   Overlay
+=========================================================== */
+
+.mobile-overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.55);
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:.35s;
+
+    z-index:1090;
+
+}
+
+.mobile-overlay.active{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+/* ===========================================================
+   Search Modal
+=========================================================== */
+
+.search-modal{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(15,23,42,.82);
+
+    backdrop-filter:blur(12px);
+
+    -webkit-backdrop-filter:blur(12px);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:.35s;
+
+    z-index:1200;
+
+}
+
+.search-modal.active{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+.search-modal__content{
+
+    width:min(720px,90%);
+
+}
+
+.search-modal__content form{
+
+    display:flex;
+
+    background:#ffffff;
+
+    border-radius:999px;
+
+    overflow:hidden;
+
+    box-shadow:
+
+        0 20px 60px rgba(0,0,0,.18);
+
+}
+
+.search-modal__content input{
+
+    flex:1;
+
+    border:none;
+
+    outline:none;
+
+    padding:20px 28px;
+
+    font-size:16px;
+
+    background:transparent;
+
+}
+
+.search-modal__content button{
+
+    width:70px;
+
+    border:none;
+
+    background:#B88E2F;
+
+    color:#ffffff;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.search-modal__content button:hover{
+
+    background:#A67C1D;
+
+}
+
+/* ===========================================================
+   Disable Scroll
+=========================================================== */
+
+body.menu-open{
+
+    overflow:hidden;
+
+}
+/* ===========================================================
+   Mobile Close Button
+=========================================================== */
+
+.navbar__close{
+
+    position:absolute;
+
+    top:30px;
+
+    right:30px;
+
+    width:44px;
+
+    height:44px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#F8FAFC;
+
+    color:#1E293B;
+
+    display:none;
+
+    align-items:center;
+
+    justify-content:center;
+
+    cursor:pointer;
+
+    transition:all .35s ease;
+
+}
+
+.navbar__close i{
+
+    font-size:20px;
+
+}
+
+.navbar__close:hover{
+
+    background:#B88E2F;
+
+    color:#ffffff;
+
+    transform:rotate(90deg);
+
+}
+
+/* ===========================================================
+   Header Animation
+=========================================================== */
+
+.site-header{
+
+    animation:navbarFade .7s ease;
+
+}
+
+@keyframes navbarFade{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(-30px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ===========================================================
+   Sticky Navbar
+=========================================================== */
+
+.site-header.scrolled .navbar{
+
+    min-height:78px;
+
+}
+
+.site-header.scrolled .navbar__logo img{
+
+    height:42px;
+
+}
+
+/* ===========================================================
+   Hover Smooth
+=========================================================== */
+
+.navbar__button,
+.navbar__login,
+.navbar__icon,
+.navbar__link{
+
+    transition:
+
+        all .3s ease;
+
+}
+
+/* ===========================================================
+   Active Shadow
+=========================================================== */
+
+.site-header.scrolled{
+
+    backdrop-filter:blur(18px);
+
+    -webkit-backdrop-filter:blur(18px);
+
+}
+
+/* ===========================================================
+   Responsive Preparation
+=========================================================== */
+
+@media (max-width:991px){
+
+    .navbar{
+
+        min-height:80px;
+
+    }
+
+    .navbar__menu{
+
+        overflow-y:auto;
+
+    }
+
+    .navbar__close{
+
+        display:flex;
+
+    }
+
+    .navbar__actions{
+
+        gap:10px;
+
+    }
+
+}
+
+@media (max-width:768px){
+
+    .navbar__login{
+
+        display:none;
+
+    }
+
+}
+
+@media (max-width:576px){
+
+    .navbar__button{
+
+        display:none;
+
+    }
+
+    .navbar__icon{
+
+        display:none;
+
+    }
+
+}
+
+/* ===========================================================
+   Utilities
+=========================================================== */
+
+.is-hidden{
+
+    display:none !important;
+
+}
+
+.is-visible{
+
+    display:block !important;
+
+}
+
+/* ===========================================================
+   Reduce Motion Accessibility
+=========================================================== */
+
+@media (prefers-reduced-motion: reduce){
+
+    *{
+
+        animation:none !important;
+
+        transition:none !important;
+
+        scroll-behavior:auto !important;
+
+    }
+
+}

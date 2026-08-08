@@ -24,8 +24,10 @@ class ConfirmablePasswordController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
+        $user = $request->user();
+
         if (! Auth::guard('web')->validate([
-            'email' => $request->user()->email,
+            'username' => $user->username,
             'password' => $request->password,
         ])) {
             throw ValidationException::withMessages([
@@ -35,6 +37,8 @@ class ConfirmablePasswordController extends Controller
 
         $request->session()->put('auth.password_confirmed_at', time());
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        $redirectRoute = $user->isAdmin() ? route('admin.dashboard') : route('customer.dashboard');
+
+        return redirect()->intended($redirectRoute);
     }
 }

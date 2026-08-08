@@ -37,7 +37,7 @@
                     <tbody>
                         @forelse ($reviews as $review)
                             <tr>
-                                <td>{{ $review->customer->name }}</td>
+                                <td>{{ $review->customer?->username ?: $review->customer?->name ?: '-' }}</td>
                                 <td>
                                     @if ($review->project)
                                         <a href="{{ route('admin.projects.show', $review->project) }}">{{ $review->project->name }}</a>

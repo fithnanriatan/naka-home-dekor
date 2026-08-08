@@ -26,6 +26,9 @@ class PortfolioRequest extends FormRequest
             ],
             'title' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
+            'client_name' => ['nullable', 'string', 'max:255'],
+            'location' => ['nullable', 'string', 'max:255'],
+            'completed_at' => ['nullable', 'string', 'max:255'],
             'category' => ['nullable', 'string', 'max:100'],
             'is_featured' => ['nullable', 'boolean'],
             'is_active' => ['nullable', 'boolean'],
@@ -57,7 +60,10 @@ class PortfolioRequest extends FormRequest
             $remaining = 0;
             $coverFound = false;
 
-            foreach ($rows as $index => $row) {
+            $allIndexes = array_unique(array_merge(array_keys($rows), array_keys($files)));
+
+            foreach ($allIndexes as $index) {
+                $row = $rows[$index] ?? [];
                 if (! empty($row['remove'])) {
                     continue;
                 }

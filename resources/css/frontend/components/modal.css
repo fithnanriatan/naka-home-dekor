@@ -1,0 +1,521 @@
+/*==============================================================================
+ *
+ * NAKA HOME DEKOR
+ *------------------------------------------------------------------------------
+ * File        : modal.css
+ * Folder      : assets/css/components
+ * Version     : 1.0.0 (Final V1)
+ * Description : Global Modal Component
+ * Author      : Ahmad Sulistiyo
+ *
+ *------------------------------------------------------------------------------
+ * TABLE OF CONTENTS
+ *------------------------------------------------------------------------------
+ * 1. Modal
+ * 2. Overlay
+ * 3. Dialog
+ * 4. Header
+ * 5. Body
+ * 6. Footer
+ * 7. Close Button
+ * 8. Modal Size
+ *
+ *==============================================================================*/
+
+
+/*==============================================================================
+    1. MODAL
+==============================================================================*/
+
+.modal{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:var(--space-6);
+
+    background:rgba(0,0,0,.45);
+
+    backdrop-filter:blur(8px);
+
+    -webkit-backdrop-filter:blur(8px);
+
+    opacity:0;
+
+    visibility:hidden;
+
+    pointer-events:none;
+
+    transition:
+        opacity var(--transition-normal),
+        visibility var(--transition-normal);
+
+    z-index:var(--z-modal);
+
+}
+
+.modal--show{
+
+    opacity:1;
+
+    visibility:visible;
+
+    pointer-events:auto;
+
+}
+
+
+/*==============================================================================
+    2. MODAL DIALOG
+==============================================================================*/
+
+.modal__dialog{
+
+    width:100%;
+
+    max-width:600px;
+
+    background:var(--color-surface);
+
+    border-radius:var(--radius-xl);
+
+    box-shadow:var(--shadow-xl);
+
+    overflow:hidden;
+
+    transform:translateY(24px);
+
+    transition:
+        transform var(--transition-normal);
+
+}
+
+.modal--show .modal__dialog{
+
+    transform:translateY(0);
+
+}
+
+
+/*==============================================================================
+    3. MODAL HEADER
+==============================================================================*/
+
+.modal__header{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:var(--space-6);
+
+    border-bottom:1px solid var(--color-border);
+
+}
+
+.modal__title{
+
+    margin:0;
+
+    font-size:var(--fs-xl);
+
+    font-weight:var(--fw-semibold);
+
+    color:var(--color-text);
+
+}
+
+
+/*==============================================================================
+    4. MODAL BODY
+==============================================================================*/
+
+.modal__body{
+
+    padding:var(--space-6);
+
+}
+
+
+/*==============================================================================
+    5. MODAL FOOTER
+==============================================================================*/
+
+.modal__footer{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    gap:var(--space-3);
+
+    padding:var(--space-6);
+
+    border-top:1px solid var(--color-border);
+
+}
+
+
+/*==============================================================================
+    6. CLOSE BUTTON
+==============================================================================*/
+
+.modal__close{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    width:40px;
+
+    height:40px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:transparent;
+
+    color:var(--color-text-light);
+
+    cursor:pointer;
+
+    transition:
+        background var(--transition-normal),
+        color var(--transition-normal),
+        transform var(--transition-normal);
+
+}
+
+.modal__close:hover{
+
+    background:rgba(0,0,0,.05);
+
+    color:var(--color-danger);
+
+    transform:rotate(90deg);
+
+}
+
+
+/*==============================================================================
+    7. MODAL SIZE
+==============================================================================*/
+
+.modal__dialog--sm{
+
+    max-width:420px;
+
+}
+
+.modal__dialog--md{
+
+    max-width:600px;
+
+}
+
+.modal__dialog--lg{
+
+    max-width:900px;
+
+}
+
+.modal__dialog--xl{
+
+    max-width:1200px;
+
+}
+/*==============================================================================
+    8. IMAGE MODAL
+==============================================================================*/
+
+.modal__dialog--image{
+
+    max-width:1000px;
+
+    padding:0;
+
+    background:transparent;
+
+    box-shadow:none;
+
+}
+
+.modal__image{
+
+    display:block;
+
+    width:100%;
+
+    height:auto;
+
+    border-radius:var(--radius-xl);
+
+}
+
+
+/*==============================================================================
+    9. VIDEO MODAL
+==============================================================================*/
+
+.modal__dialog--video{
+
+    max-width:960px;
+
+}
+
+.modal__video{
+
+    position:relative;
+
+    width:100%;
+
+    aspect-ratio:16 / 9;
+
+    overflow:hidden;
+
+    border-radius:var(--radius-lg);
+
+}
+
+.modal__video iframe,
+
+.modal__video video{
+
+    width:100%;
+
+    height:100%;
+
+    border:0;
+
+}
+
+
+/*==============================================================================
+    10. CONFIRMATION MODAL
+==============================================================================*/
+
+.modal__dialog--confirm{
+
+    max-width:500px;
+
+}
+
+.modal__confirm{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    text-align:center;
+
+    gap:var(--space-5);
+
+}
+
+.modal__confirm-icon{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    width:72px;
+
+    height:72px;
+
+    border-radius:50%;
+
+    background:rgba(245,158,11,.12);
+
+    color:var(--color-warning);
+
+    font-size:2rem;
+
+}
+
+
+/*==============================================================================
+    11. SCROLLABLE MODAL
+==============================================================================*/
+
+.modal__body--scroll{
+
+    max-height:70vh;
+
+    overflow-y:auto;
+
+}
+
+
+/*==============================================================================
+    12. FULLSCREEN MODAL
+==============================================================================*/
+
+.modal__dialog--fullscreen{
+
+    width:100%;
+
+    height:100%;
+
+    max-width:none;
+
+    border-radius:0;
+
+}
+
+.modal__dialog--fullscreen .modal__body{
+
+    flex:1;
+
+    overflow:auto;
+
+}
+
+
+/*==============================================================================
+    13. MODAL ANIMATION
+==============================================================================*/
+
+.modal--fade .modal__dialog{
+
+    animation:fadeIn .35s ease;
+
+}
+
+.modal--slide .modal__dialog{
+
+    animation:slideUp .35s ease;
+
+}
+
+.modal--scale .modal__dialog{
+
+    animation:scaleIn .35s ease;
+
+}
+
+
+/*==============================================================================
+    14. RESPONSIVE
+==============================================================================*/
+
+@media (max-width:992px){
+
+    .modal{
+
+        padding:var(--space-5);
+
+    }
+
+    .modal__dialog{
+
+        max-width:100%;
+
+    }
+
+}
+
+@media (max-width:768px){
+
+    .modal{
+
+        align-items:flex-end;
+
+        padding:0;
+
+    }
+
+    .modal__dialog{
+
+        width:100%;
+
+        max-width:100%;
+
+        border-radius:
+
+            var(--radius-xl)
+
+            var(--radius-xl)
+
+            0
+
+            0;
+
+    }
+
+    .modal__header,
+
+    .modal__body,
+
+    .modal__footer{
+
+        padding:var(--space-5);
+
+    }
+
+    .modal__footer{
+
+        flex-direction:column;
+
+    }
+
+    .modal__footer .btn{
+
+        width:100%;
+
+    }
+
+}
+
+
+/*==============================================================================
+    15. ACCESSIBILITY
+==============================================================================*/
+
+.modal:focus-visible{
+
+    outline:none;
+
+}
+
+.modal__close:focus-visible{
+
+    outline:2px solid var(--color-secondary);
+
+    outline-offset:2px;
+
+}
+
+
+/*==============================================================================
+    16. REDUCED MOTION
+==============================================================================*/
+
+@media (prefers-reduced-motion: reduce){
+
+    .modal,
+
+    .modal__dialog{
+
+        transition:none !important;
+
+        animation:none !important;
+
+    }
+
+}

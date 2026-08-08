@@ -1,0 +1,424 @@
+/*==============================================================================
+ *
+ * NAKA HOME DEKOR
+ *------------------------------------------------------------------------------
+ * File        : cards.css
+ * Folder      : assets/css/components
+ * Version     : 1.0.0 (Final V1)
+ * Description : Global Card Component
+ * Author      : Ahmad Sulistiyo
+ *
+ *------------------------------------------------------------------------------
+ * TABLE OF CONTENTS
+ *------------------------------------------------------------------------------
+ * 1. Base Card
+ * 2. Card Header
+ * 3. Card Body
+ * 4. Card Footer
+ * 5. Card Image
+ * 6. Card Content
+ * 7. Card Title
+ * 8. Card Description
+ *
+ *==============================================================================*/
+
+
+/*==============================================================================
+    1. BASE CARD
+==============================================================================*/
+
+.card{
+
+    position:relative;
+
+    display:flex;
+
+    flex-direction:column;
+
+    width:100%;
+
+    background:var(--color-surface);
+
+    border:1px solid var(--color-border);
+
+    border-radius:var(--card-radius);
+
+    overflow:hidden;
+
+    box-shadow:var(--shadow-sm);
+
+    transition:
+        transform var(--transition-normal),
+        box-shadow var(--transition-normal),
+        border-color var(--transition-normal);
+
+}
+
+
+/*==============================================================================
+    2. CARD HEADER
+==============================================================================*/
+
+.card__header{
+
+    padding:var(--card-padding);
+
+}
+
+
+/*==============================================================================
+    3. CARD BODY
+==============================================================================*/
+
+.card__body{
+
+    flex:1;
+
+    display:flex;
+
+    flex-direction:column;
+
+    padding:var(--card-padding);
+
+    gap:var(--space-4);
+
+}
+
+
+/*==============================================================================
+    4. CARD FOOTER
+==============================================================================*/
+
+.card__footer{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:var(--card-padding);
+
+    border-top:1px solid var(--color-border);
+
+}
+
+
+/*==============================================================================
+    5. CARD IMAGE
+==============================================================================*/
+
+.card__image{
+
+    overflow:hidden;
+
+}
+
+.card__image img{
+
+    display:block;
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    transition:transform var(--transition-slow);
+
+}
+
+
+/*==============================================================================
+    6. CARD CONTENT
+==============================================================================*/
+
+.card__content{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:var(--space-3);
+
+}
+
+
+/*==============================================================================
+    7. CARD TITLE
+==============================================================================*/
+
+.card__title{
+
+    color:var(--color-text);
+
+    font-size:var(--fs-xl);
+
+    font-weight:var(--fw-semibold);
+
+    line-height:var(--lh-tight);
+
+}
+
+
+/*==============================================================================
+    8. CARD DESCRIPTION
+==============================================================================*/
+
+.card__description{
+
+    color:var(--color-text-light);
+
+    font-size:var(--fs-base);
+
+    line-height:var(--lh-relaxed);
+
+}
+/*==============================================================================
+    9. CARD HOVER
+==============================================================================*/
+
+.card:hover{
+
+    transform:translateY(-8px);
+
+    border-color:transparent;
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+.card:hover .card__image img{
+
+    transform:scale(1.08);
+
+}
+
+
+/*==============================================================================
+    10. FEATURE CARD
+==============================================================================*/
+
+.card--feature{
+
+    text-align:center;
+
+    padding:var(--space-8);
+
+}
+
+.card--feature .card__image{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    width:80px;
+
+    height:80px;
+
+    margin:0 auto var(--space-6);
+
+    border-radius:50%;
+
+    background:rgba(40,89,77,.08);
+
+}
+
+
+/*==============================================================================
+    11. SERVICE CARD
+==============================================================================*/
+
+.card--service{
+
+    border:none;
+
+    box-shadow:var(--shadow-md);
+
+}
+
+.card--service .card__title{
+
+    color:var(--color-primary);
+
+}
+
+
+/*==============================================================================
+    12. PORTFOLIO CARD
+==============================================================================*/
+
+.card--portfolio{
+
+    overflow:hidden;
+
+}
+
+.card--portfolio .card__image{
+
+    aspect-ratio:4 / 3;
+
+}
+
+.card--portfolio .card__body{
+
+    position:absolute;
+
+    inset:auto 0 0 0;
+
+    background:linear-gradient(
+
+        to top,
+
+        rgba(0,0,0,.75),
+
+        transparent
+
+    );
+
+    color:var(--color-white);
+
+}
+
+.card--portfolio .card__title,
+
+.card--portfolio .card__description{
+
+    color:inherit;
+
+}
+
+
+/*==============================================================================
+    13. TESTIMONIAL CARD
+==============================================================================*/
+
+.card--testimonial{
+
+    padding:var(--space-8);
+
+}
+
+.card--testimonial::before{
+
+    content:"“";
+
+    position:absolute;
+
+    top:var(--space-5);
+
+    right:var(--space-6);
+
+    font-size:5rem;
+
+    color:rgba(40,89,77,.08);
+
+    line-height:1;
+
+}
+
+
+/*==============================================================================
+    14. GLASS CARD
+==============================================================================*/
+
+.card--glass{
+
+    background:rgba(255,255,255,.12);
+
+    backdrop-filter:blur(16px);
+
+    -webkit-backdrop-filter:blur(16px);
+
+    border:1px solid rgba(255,255,255,.18);
+
+}
+
+
+/*==============================================================================
+    15. CARD BADGE
+==============================================================================*/
+
+.card__badge{
+
+    position:absolute;
+
+    top:var(--space-4);
+
+    left:var(--space-4);
+
+    z-index:2;
+
+}
+
+
+/*==============================================================================
+    16. CARD OVERLAY
+==============================================================================*/
+
+.card__overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:rgba(0,0,0,.45);
+
+    opacity:0;
+
+    transition:opacity var(--transition-normal);
+
+}
+
+.card:hover .card__overlay{
+
+    opacity:1;
+
+}
+
+
+/*==============================================================================
+    17. RESPONSIVE
+==============================================================================*/
+
+@media (max-width:768px){
+
+    .card__header,
+
+    .card__body,
+
+    .card__footer{
+
+        padding:var(--space-6);
+
+    }
+
+    .card__title{
+
+        font-size:var(--fs-lg);
+
+    }
+
+}
+
+
+/*==============================================================================
+    18. ACCESSIBILITY
+==============================================================================*/
+
+.card:focus-within{
+
+    outline:2px solid var(--color-secondary);
+
+    outline-offset:4px;
+
+}

@@ -1,0 +1,2424 @@
+/*==============================================================================
+ *
+ * NAKA HOME DEKOR
+ *------------------------------------------------------------------------------
+ * File        : hero.css
+ * Folder      : assets/css/sections
+ * Version     : 3.0.0
+ * Description : Premium Hero Section
+ *
+ *=============================================================================*/
+
+
+/*==============================================================================
+    01. HERO FOUNDATION
+==============================================================================*/
+
+.hero{
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    min-height: 100vh;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    background: #F8F6F2;
+
+}
+
+
+/*==============================================================================
+    02. HERO CONTAINER
+==============================================================================*/
+
+.hero__container{
+
+    position: relative;
+
+    width: 100%;
+
+    max-width: 1320px;
+
+    margin-inline: auto;
+
+    padding-inline: 32px;
+
+    padding-top: 140px;
+
+    padding-bottom: 110px;
+
+    z-index: 5;
+
+}
+
+
+/*==============================================================================
+    03. HERO WRAPPER
+==============================================================================*/
+
+.hero__wrapper{
+
+    display: grid;
+
+    grid-template-columns: 1.05fr .95fr;
+
+    align-items: center;
+
+    gap: 72px;
+
+}
+
+
+/*==============================================================================
+    04. HERO LEFT
+==============================================================================*/
+
+.hero__left{
+
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    justify-content: center;
+
+    z-index: 5;
+
+}
+
+
+/*==============================================================================
+    05. HERO RIGHT
+==============================================================================*/
+
+.hero__right{
+
+    position: relative;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    z-index: 4;
+
+}
+
+
+/*==============================================================================
+    06. HERO DECORATION
+==============================================================================*/
+
+.hero__decor{
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+    z-index: 1;
+
+}
+
+
+/*==============================================================================
+    07. HERO SHAPE FOUNDATION
+==============================================================================*/
+
+.hero__shape{
+
+    position: absolute;
+
+    user-select: none;
+
+    pointer-events: none;
+
+}
+
+
+/*==============================================================================
+    08. HERO OVERLAY
+==============================================================================*/
+
+.hero__overlay{
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            rgba(248,246,242,.98) 0%,
+            rgba(248,246,242,.92) 28%,
+            rgba(248,246,242,.70) 58%,
+            rgba(248,246,242,.25) 100%
+        );
+
+    z-index: 2;
+
+}
+
+
+/*==============================================================================
+    09. HERO Z-INDEX
+==============================================================================*/
+
+.hero__left{
+
+    z-index: 10;
+
+}
+
+.hero__right{
+
+    z-index: 8;
+
+}
+
+.hero__decor{
+
+    z-index: 1;
+
+}
+
+
+/*==============================================================================
+    10. PERFORMANCE
+==============================================================================*/
+
+.hero,
+
+.hero__wrapper,
+
+.hero__left,
+
+.hero__right{
+
+    will-change: transform;
+
+    transform: translateZ(0);
+
+    backface-visibility: hidden;
+
+}
+
+
+/*==============================================================================
+    END PART 1
+==============================================================================*/
+/*==============================================================================
+    11. HERO DECORATION
+==============================================================================*/
+
+.hero__decor{
+
+    position:absolute;
+
+    inset:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+    z-index:1;
+
+}
+
+
+/*==============================================================================
+    12. HERO CIRCLE SHAPE
+==============================================================================*/
+
+.hero__shape{
+
+    position:absolute;
+
+    user-select:none;
+
+    pointer-events:none;
+
+    transition:
+        transform .5s ease,
+        opacity .5s ease;
+
+}
+
+
+/*==============================================================================
+    Large Circle
+==============================================================================*/
+
+.hero__shape--circle-lg{
+
+    top:-140px;
+
+    right:-110px;
+
+    width:520px;
+
+    opacity:.35;
+
+}
+
+
+/*==============================================================================
+    Medium Circle
+==============================================================================*/
+
+.hero__shape--circle-md{
+
+    top:130px;
+
+    right:140px;
+
+    width:280px;
+
+    opacity:.22;
+
+}
+
+
+/*==============================================================================
+    13. GLOW SHAPE
+==============================================================================*/
+
+.hero__shape--glow{
+
+    position:absolute;
+
+    top:50%;
+
+    right:5%;
+
+    width:500px;
+
+    height:500px;
+
+    transform:translateY(-50%);
+
+    border-radius:50%;
+
+    background:
+
+        radial-gradient(
+
+            circle,
+
+            rgba(212,175,55,.18),
+
+            rgba(212,175,55,.08),
+
+            rgba(212,175,55,0)
+
+        );
+
+    filter:blur(70px);
+
+    opacity:.85;
+
+}
+
+
+/*==============================================================================
+    14. SHAPE ANIMATION
+==============================================================================*/
+
+.hero__shape--circle-lg{
+
+    animation:
+
+        heroCircleOne 12s ease-in-out infinite;
+
+}
+
+
+.hero__shape--circle-md{
+
+    animation:
+
+        heroCircleTwo 10s ease-in-out infinite;
+
+}
+
+
+.hero__shape--glow{
+
+    animation:
+
+        heroGlow 9s ease-in-out infinite;
+
+}
+
+
+/*==============================================================================
+    15. SHAPE KEYFRAMES
+==============================================================================*/
+
+@keyframes heroCircleOne{
+
+    0%{
+
+        transform:
+            translateY(0)
+            rotate(0deg);
+
+    }
+
+    50%{
+
+        transform:
+            translateY(-12px)
+            rotate(5deg);
+
+    }
+
+    100%{
+
+        transform:
+            translateY(0)
+            rotate(0deg);
+
+    }
+
+}
+
+
+@keyframes heroCircleTwo{
+
+    0%{
+
+        transform:
+            translateY(0);
+
+    }
+
+    50%{
+
+        transform:
+            translateY(10px);
+
+    }
+
+    100%{
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+@keyframes heroGlow{
+
+    0%{
+
+        opacity:.65;
+
+        transform:
+            translateY(-50%)
+            scale(1);
+
+    }
+
+    50%{
+
+        opacity:1;
+
+        transform:
+            translateY(-50%)
+            scale(1.08);
+
+    }
+
+    100%{
+
+        opacity:.65;
+
+        transform:
+            translateY(-50%)
+            scale(1);
+
+    }
+
+}
+
+
+/*==============================================================================
+    16. DECORATION RESPONSIVE
+==============================================================================*/
+
+@media (max-width:1200px){
+
+    .hero__shape--circle-lg{
+
+        width:420px;
+
+    }
+
+    .hero__shape--circle-md{
+
+        width:220px;
+
+    }
+
+    .hero__shape--glow{
+
+        width:380px;
+
+        height:380px;
+
+    }
+
+}
+
+
+@media (max-width:992px){
+
+    .hero__decor{
+
+        display:none;
+
+    }
+
+}
+
+
+/*==============================================================================
+    END PART 2
+==============================================================================*/
+/*==============================================================================
+    17. HERO BADGE
+==============================================================================*/
+
+.hero__badge{
+
+    position:relative;
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    padding:12px 24px;
+
+    margin-bottom:42px;
+
+    border-radius:999px;
+
+    background:rgba(255,255,255,.92);
+
+    backdrop-filter:blur(18px);
+
+    -webkit-backdrop-filter:blur(18px);
+
+    border:1px solid rgba(15,23,42,.06);
+
+    box-shadow:
+
+        0 15px 45px rgba(15,23,42,.08),
+
+        0 4px 12px rgba(15,23,42,.04);
+
+    overflow:hidden;
+
+    transition:
+
+        transform .35s ease,
+
+        box-shadow .35s ease;
+
+    animation:
+
+        heroBadgeFloat 6s ease-in-out infinite;
+
+}
+
+
+/*==============================================================================
+    Badge Glow
+==============================================================================*/
+
+.hero__badge::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:inherit;
+
+    background:
+
+        linear-gradient(
+
+            90deg,
+
+            rgba(255,255,255,.35),
+
+            rgba(255,255,255,.05),
+
+            rgba(255,255,255,.35)
+
+        );
+
+    opacity:.45;
+
+}
+
+
+/*==============================================================================
+    Badge Hover
+==============================================================================*/
+
+.hero__badge:hover{
+
+    transform:
+
+        translateY(-4px);
+
+    box-shadow:
+
+        0 25px 60px rgba(15,23,42,.10),
+
+        0 10px 25px rgba(15,23,42,.08);
+
+}
+
+
+/*==============================================================================
+    Badge Icon
+==============================================================================*/
+
+.hero__badge-icon{
+
+    position:relative;
+
+    z-index:2;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    width:34px;
+
+    height:34px;
+
+    border-radius:50%;
+
+    background:#FFF8E8;
+
+    color:#D4AF37;
+
+    flex-shrink:0;
+
+}
+
+
+.hero__badge-icon i{
+
+    font-size:15px;
+
+}
+
+
+/*==============================================================================
+    Badge Text
+==============================================================================*/
+
+.hero__badge-text{
+
+    position:relative;
+
+    z-index:2;
+
+    font-size:.95rem;
+
+    font-weight:600;
+
+    letter-spacing:.06em;
+
+    color:#355E56;
+
+    white-space:nowrap;
+
+}
+
+
+/*==============================================================================
+    Floating Animation
+==============================================================================*/
+
+@keyframes heroBadgeFloat{
+
+    0%{
+
+        transform:
+
+            translateY(0);
+
+    }
+
+    50%{
+
+        transform:
+
+            translateY(-8px);
+
+    }
+
+    100%{
+
+        transform:
+
+            translateY(0);
+
+    }
+
+}
+
+
+/*==============================================================================
+    Responsive
+==============================================================================*/
+
+@media(max-width:768px){
+
+    .hero__badge{
+
+        padding:10px 18px;
+
+        gap:10px;
+
+        margin-bottom:28px;
+
+    }
+
+    .hero__badge-icon{
+
+        width:28px;
+
+        height:28px;
+
+    }
+
+    .hero__badge-icon i{
+
+        font-size:12px;
+
+    }
+
+    .hero__badge-text{
+
+        font-size:.82rem;
+
+    }
+
+}
+
+
+/*==============================================================================
+    END PART 3
+==============================================================================*/
+/*==============================================================================
+    18. HERO TITLE
+==============================================================================*/
+
+.hero__title{
+
+    position:relative;
+
+    margin:0;
+
+    margin-bottom:32px;
+
+    max-width:760px;
+
+    font-size:clamp(3.6rem,6vw,5.8rem);
+
+    font-weight:800;
+
+    line-height:1.08;
+
+    letter-spacing:-0.04em;
+
+    color:#1F2937;
+
+    text-wrap:balance;
+
+}
+
+
+/*==============================================================================
+    19. TITLE HIGHLIGHT
+==============================================================================*/
+
+.hero__title span{
+
+    position:relative;
+
+    color:#355E56;
+
+}
+
+
+.hero__title strong{
+
+    position:relative;
+
+    font-weight:800;
+
+    color:#D4AF37;
+
+}
+
+
+/*==============================================================================
+    20. TITLE DECORATION
+==============================================================================*/
+
+.hero__title span::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:8px;
+
+    width:100%;
+
+    height:12px;
+
+    border-radius:999px;
+
+    background:
+
+        rgba(212,175,55,.18);
+
+    z-index:-1;
+
+}
+
+
+/*==============================================================================
+    21. HERO DESCRIPTION
+==============================================================================*/
+
+.hero__description{
+
+    max-width:640px;
+
+    margin:0;
+
+    margin-bottom:44px;
+
+    font-size:1.12rem;
+
+    font-weight:400;
+
+    line-height:1.9;
+
+    letter-spacing:.01em;
+
+    color:#6B7280;
+
+}
+
+
+/*==============================================================================
+    22. TYPOGRAPHY SPACING
+==============================================================================*/
+
+.hero__content>*:last-child{
+
+    margin-bottom:0;
+
+}
+
+
+/*==============================================================================
+    23. TEXT ANIMATION FOUNDATION
+==============================================================================*/
+
+.hero__title,
+
+.hero__description{
+
+    will-change:
+
+        transform,
+
+        opacity;
+
+}
+
+
+/*==============================================================================
+    24. TEXT SELECTION
+==============================================================================*/
+
+.hero__title::selection,
+
+.hero__description::selection{
+
+    background:
+
+        rgba(212,175,55,.25);
+
+}
+
+
+/*==============================================================================
+    25. LARGE DESKTOP
+==============================================================================*/
+
+@media(min-width:1600px){
+
+    .hero__title{
+
+        max-width:820px;
+
+        font-size:6.2rem;
+
+    }
+
+}
+
+
+/*==============================================================================
+    26. TABLET
+==============================================================================*/
+
+@media(max-width:992px){
+
+    .hero__title{
+
+        text-align:center;
+
+    }
+
+    .hero__description{
+
+        max-width:100%;
+
+        text-align:center;
+
+    }
+
+}
+
+
+/*==============================================================================
+    27. MOBILE
+==============================================================================*/
+
+@media(max-width:768px){
+
+    .hero__title{
+
+        font-size:2.9rem;
+
+        margin-bottom:24px;
+
+    }
+
+    .hero__description{
+
+        font-size:1rem;
+
+        line-height:1.8;
+
+        margin-bottom:32px;
+
+    }
+
+}
+
+
+/*==============================================================================
+    END PART 4
+==============================================================================*/
+/*==============================================================================
+    28. HERO ACTIONS
+==============================================================================*/
+
+.hero__actions{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    flex-wrap:wrap;
+
+}
+
+
+/*==============================================================================
+    29. HERO BUTTON FOUNDATION
+==============================================================================*/
+
+.hero__button{
+
+    position:relative;
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:12px;
+
+    min-width:200px;
+
+    height:60px;
+
+    padding:0 34px;
+
+    border-radius:999px;
+
+    font-size:1rem;
+
+    font-weight:600;
+
+    letter-spacing:.02em;
+
+    text-decoration:none;
+
+    overflow:hidden;
+
+    cursor:pointer;
+
+    transition:
+
+        transform .35s ease,
+
+        box-shadow .35s ease,
+
+        background .35s ease,
+
+        color .35s ease,
+
+        border-color .35s ease;
+
+}
+
+
+/*==============================================================================
+    30. PRIMARY BUTTON
+==============================================================================*/
+
+.hero__button--primary{
+
+    color:#FFFFFF;
+
+    background:linear-gradient(
+        135deg,
+        #355E56,
+        #4A7A6F
+    );
+
+    box-shadow:
+
+        0 18px 40px rgba(53,94,86,.30);
+
+}
+
+
+/*==============================================================================
+    31. PRIMARY HOVER
+==============================================================================*/
+
+.hero__button--primary:hover{
+
+    color:#FFFFFF;
+
+    background:linear-gradient(
+        135deg,
+        #355E56,
+        #4A7A6F
+    );
+
+    transform:translateY(-4px);
+
+    box-shadow:
+
+        0 28px 55px rgba(53,94,86,.35);
+
+}
+
+
+/*==============================================================================
+    32. SECONDARY BUTTON
+==============================================================================*/
+
+.hero__button--secondary{
+
+    color:#1F2937;
+
+    background:#FFFFFF;
+
+    border:1px solid rgba(31,41,55,.08);
+
+    box-shadow:
+
+        0 14px 35px rgba(15,23,42,.08);
+
+}
+
+
+/*==============================================================================
+    33. SECONDARY HOVER
+==============================================================================*/
+
+.hero__button--secondary:hover{
+
+    color:#355E56;
+
+    transform:translateY(-4px);
+
+    border-color:#355E56;
+
+    box-shadow:
+
+        0 24px 50px rgba(15,23,42,.12);
+
+}
+
+
+/*==============================================================================
+    34. BUTTON ICON
+==============================================================================*/
+
+.hero__button i{
+
+    font-size:1rem;
+
+    transition:
+
+        transform .35s ease;
+
+}
+
+.hero__button:hover i{
+
+    transform:translateX(5px);
+
+}
+
+
+/*==============================================================================
+    35. SHINE EFFECT
+==============================================================================*/
+
+.hero__button::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-120%;
+
+    width:60%;
+
+    height:100%;
+
+    background:
+
+        linear-gradient(
+
+            120deg,
+
+            transparent,
+
+            rgba(255,255,255,.35),
+
+            transparent
+
+        );
+
+    transform:skewX(-25deg);
+
+    transition:left .8s ease;
+
+}
+
+.hero__button:hover::before{
+
+    left:140%;
+
+}
+
+
+/*==============================================================================
+    36. BUTTON ACTIVE
+==============================================================================*/
+
+.hero__button:active{
+
+    transform:
+
+        translateY(-1px)
+
+        scale(.98);
+
+}
+
+
+/*==============================================================================
+    37. ACCESSIBILITY
+==============================================================================*/
+
+.hero__button:focus-visible{
+
+    outline:none;
+
+    box-shadow:
+
+        0 0 0 4px rgba(212,175,55,.25);
+
+}
+
+
+/*==============================================================================
+    38. RESPONSIVE
+==============================================================================*/
+
+@media(max-width:768px){
+
+    .hero__actions{
+
+        width:100%;
+
+        flex-direction:column;
+
+        align-items:stretch;
+
+    }
+
+    .hero__button{
+
+        width:100%;
+
+        min-width:100%;
+
+        height:56px;
+
+    }
+
+}
+
+
+/*==============================================================================
+    END PART 5
+==============================================================================*/
+/*==============================================================================
+    39. HERO STATISTICS
+==============================================================================*/
+
+.hero__statistics{
+
+    display:flex;
+
+    align-items:center;
+
+    flex-wrap:wrap;
+
+    gap:16px;
+
+    margin-top:56px;
+
+}
+
+
+/*==============================================================================
+    40. HERO STAT
+==============================================================================*/
+
+.hero__stat{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+
+/*==============================================================================
+    41. STAT INFO
+==============================================================================*/
+
+.hero__stat-info{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+}
+
+
+.hero__stat strong,
+.hero__stat-number{
+
+    display:block;
+
+    font-size:1.45rem;
+
+    font-weight:700;
+
+    line-height:1;
+
+    color:#1F2937;
+
+}
+
+
+.hero__stat span,
+.hero__stat-label{
+
+    margin-top:2px;
+
+    font-size:.80rem;
+
+    color:#6B7280;
+
+}
+
+
+/*==============================================================================
+    42. STAR RATING
+==============================================================================*/
+
+.hero__stat-stars{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:3px;
+
+}
+
+
+.hero__stat-stars i{
+
+    font-size:.95rem;
+
+    color:#D4AF37;
+
+}
+
+
+/*==============================================================================
+    43. DIVIDER
+==============================================================================*/
+
+.hero__divider{
+
+    width:1px;
+
+    height:42px;
+
+    background:
+
+        rgba(15,23,42,.10);
+
+}
+
+
+/*==============================================================================
+    44. COUNTER
+==============================================================================*/
+
+.counter{
+
+    display:inline-block;
+
+    color:#355E56;
+
+}
+
+
+/*==============================================================================
+    45. HOVER
+==============================================================================*/
+
+.hero__stat{
+
+    transition:
+
+        transform .35s ease;
+
+}
+
+
+.hero__stat:hover{
+
+    transform:
+
+        translateY(-3px);
+
+}
+
+
+/*==============================================================================
+    46. RESPONSIVE TABLET
+==============================================================================*/
+
+@media(max-width:992px){
+
+    .hero__statistics{
+
+        justify-content:center;
+
+    }
+
+}
+
+
+/*==============================================================================
+    47. RESPONSIVE MOBILE
+==============================================================================*/
+
+@media(max-width:768px){
+
+    .hero__statistics{
+
+        gap:16px;
+
+        justify-content:center;
+
+    }
+
+    .hero__divider{
+
+        display:none;
+
+    }
+
+    .hero__stat{
+
+        width:calc(50% - 12px);
+
+        justify-content:center;
+
+        flex-direction:column;
+
+        text-align:center;
+
+        gap:8px;
+
+    }
+
+    .hero__stat strong,
+
+    .hero__stat-number{
+
+        font-size:1.6rem;
+
+    }
+
+}
+/*==============================================================================
+    48. HERO VISUAL
+==============================================================================*/
+
+.hero__visual{
+
+    position:relative;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    width:100%;
+
+    min-height:480px;
+
+}
+
+
+/*==============================================================================
+    49. HERO IMAGE WRAPPER
+==============================================================================*/
+
+.hero__image{
+
+    position:relative;
+
+    z-index:5;
+
+    width:100%;
+
+    max-width:560px;
+
+    animation:
+
+        heroImageFloat 8s ease-in-out infinite;
+
+}
+
+
+/*==============================================================================
+    50. HERO IMAGE
+==============================================================================*/
+
+.hero__image img{
+
+    display:block;
+
+    width:100%;
+
+    height:auto;
+
+    border-radius:32px;
+
+    object-fit:cover;
+
+    box-shadow:
+
+        0 30px 80px rgba(15,23,42,.12),
+
+        0 10px 30px rgba(15,23,42,.08);
+
+}
+
+
+/*==============================================================================
+    51. IMAGE CIRCLE
+==============================================================================*/
+
+.hero__image-circle{
+
+    position:absolute;
+
+    top:50%;
+
+    left:50%;
+
+    width:640px;
+
+    height:640px;
+
+    transform:translate(-50%,-50%);
+
+    border-radius:50%;
+
+    background:
+
+        radial-gradient(
+
+            circle,
+
+            rgba(212,175,55,.16),
+
+            rgba(212,175,55,.05),
+
+            transparent
+
+        );
+
+    filter:blur(2px);
+
+    z-index:1;
+
+}
+
+
+/*==============================================================================
+    52. IMAGE HOVER
+==============================================================================*/
+
+.hero__image:hover{
+
+    transform:
+
+        translateY(-6px);
+
+    transition:
+
+        transform .45s ease;
+
+}
+
+
+/*==============================================================================
+    53. IMAGE FLOATING
+==============================================================================*/
+
+@keyframes heroImageFloat{
+
+    0%{
+
+        transform:
+
+            translateY(0);
+
+    }
+
+    50%{
+
+        transform:
+
+            translateY(-12px);
+
+    }
+
+    100%{
+
+        transform:
+
+            translateY(0);
+
+    }
+
+}
+
+
+/*==============================================================================
+    54. RESPONSIVE
+==============================================================================*/
+
+@media(max-width:1200px){
+
+    .hero__visual{
+
+        min-height:620px;
+
+    }
+
+    .hero__image{
+
+        max-width:500px;
+
+    }
+
+}
+
+
+@media(max-width:992px){
+
+    .hero__visual{
+
+        min-height:auto;
+
+        margin-top:40px;
+
+    }
+
+    .hero__image{
+
+        max-width:440px;
+
+    }
+
+    .hero__image-circle{
+
+        width:500px;
+
+        height:500px;
+
+    }
+
+}
+
+
+@media(max-width:768px){
+
+    .hero__image{
+
+        max-width:360px;
+
+    }
+
+    .hero__image-circle{
+
+        width:380px;
+
+        height:380px;
+
+    }
+
+}
+/*==============================================================================
+    55. FLOATING CARD FOUNDATION
+==============================================================================*/
+
+.hero__card{
+
+    position:absolute;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+    min-width:220px;
+
+    padding:18px 22px;
+
+    border-radius:22px;
+
+    background:rgba(255,255,255,.92);
+
+    backdrop-filter:blur(18px);
+
+    -webkit-backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.60);
+
+    box-shadow:
+        0 20px 50px rgba(15,23,42,.10),
+        0 8px 20px rgba(15,23,42,.05);
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease;
+
+    z-index:20;
+
+}
+
+
+/*==============================================================================
+    56. CARD ICON
+==============================================================================*/
+
+.hero__card-icon{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    width:52px;
+
+    height:52px;
+
+    border-radius:16px;
+
+    background:#F8F3E8;
+
+    color:#D4AF37;
+
+    flex-shrink:0;
+
+}
+
+
+.hero__card-icon i{
+
+    font-size:22px;
+
+}
+
+
+/*==============================================================================
+    57. CARD CONTENT
+==============================================================================*/
+
+.hero__card-content{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+
+.hero__card-content h4{
+
+    margin:0;
+
+    font-size:1.45rem;
+
+    font-weight:700;
+
+    color:#1F2937;
+
+    line-height:1.1;
+
+}
+
+
+.hero__card-content span{
+
+    margin-top:4px;
+
+    font-size:.92rem;
+
+    color:#6B7280;
+
+}
+
+
+/*==============================================================================
+    58. CARD POSITION
+==============================================================================*/
+
+.hero__card--experience{
+
+    top:40px;
+
+    left:-40px;
+
+    animation:heroCardFloatOne 6s ease-in-out infinite;
+
+}
+
+
+.hero__card--project{
+
+    top:48%;
+
+    right:-60px;
+
+    transform:translateY(-50%);
+
+    animation:heroCardFloatTwo 7s ease-in-out infinite;
+
+}
+
+
+.hero__card--rating{
+
+    bottom:40px;
+
+    left:-30px;
+
+    animation:heroCardFloatThree 8s ease-in-out infinite;
+
+}
+
+
+/*==============================================================================
+    59. CARD HOVER
+==============================================================================*/
+
+.hero__card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:
+        0 28px 60px rgba(15,23,42,.14),
+        0 12px 30px rgba(15,23,42,.08);
+
+}
+
+
+/*==============================================================================
+    60. FLOATING ANIMATION
+==============================================================================*/
+
+@keyframes heroCardFloatOne{
+
+    0%,100%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-10px);
+
+    }
+
+}
+
+
+@keyframes heroCardFloatTwo{
+
+    0%,100%{
+
+        transform:translateY(-50%);
+
+    }
+
+    50%{
+
+        transform:translateY(calc(-50% - 10px));
+
+    }
+
+}
+
+
+@keyframes heroCardFloatThree{
+
+    0%,100%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(10px);
+
+    }
+
+}
+
+
+/*==============================================================================
+    61. RESPONSIVE
+==============================================================================*/
+
+@media(max-width:1200px){
+
+    .hero__card{
+
+        min-width:190px;
+
+        padding:16px 18px;
+
+    }
+
+    .hero__card--experience{
+
+        left:0;
+
+    }
+
+    .hero__card--project{
+
+        right:0;
+
+    }
+
+    .hero__card--rating{
+
+        left:0;
+
+    }
+
+}
+
+
+@media(max-width:992px){
+
+    .hero__card{
+
+        position:relative;
+
+        inset:auto;
+
+        width:100%;
+
+        max-width:320px;
+
+        margin:16px auto;
+
+        animation:none;
+
+        transform:none;
+
+    }
+
+    .hero__card--project{
+
+        transform:none;
+
+    }
+
+}
+
+
+@media(max-width:768px){
+
+    .hero__card{
+
+        min-width:100%;
+
+    }
+
+}
+
+
+/*==============================================================================
+    END PART 8
+==============================================================================*/
+/*==============================================================================
+    62. HERO SCROLL
+==============================================================================*/
+
+.hero__scroll{
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:20px;
+
+    transform:translateX(-50%);
+
+    z-index:30;
+
+}
+
+
+/*==============================================================================
+    63. SCROLL LINK
+==============================================================================*/
+
+.hero__scroll-link{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:14px;
+
+    text-decoration:none;
+
+    transition:
+        transform .35s ease,
+        opacity .35s ease;
+
+}
+
+
+.hero__scroll-link:hover{
+
+    transform:translateY(-4px);
+
+}
+
+
+/*==============================================================================
+    64. MOUSE
+==============================================================================*/
+
+.hero__mouse{
+
+    position:relative;
+
+    display:flex;
+
+    justify-content:center;
+
+    width:28px;
+
+    height:46px;
+
+    border:2px solid rgba(53,94,86,.75);
+
+    border-radius:999px;
+
+    background:rgba(255,255,255,.60);
+
+    backdrop-filter:blur(10px);
+
+    -webkit-backdrop-filter:blur(10px);
+
+}
+
+
+/*==============================================================================
+    65. WHEEL
+==============================================================================*/
+
+.hero__wheel{
+
+    position:absolute;
+
+    top:8px;
+
+    width:4px;
+
+    height:9px;
+
+    border-radius:999px;
+
+    background:#355E56;
+
+    animation:
+
+        heroMouseWheel 2s ease-in-out infinite;
+
+}
+
+
+/*==============================================================================
+    66. SCROLL TEXT
+==============================================================================*/
+
+.hero__scroll-text{
+
+    font-size:.72rem;
+
+    font-weight:700;
+
+    letter-spacing:.35em;
+
+    color:#355E56;
+
+    text-transform:uppercase;
+
+}
+
+
+/*==============================================================================
+    67. SCROLL ANIMATION
+==============================================================================*/
+
+.hero__scroll{
+
+    animation:
+
+        heroScrollFade 3.5s ease-in-out infinite;
+
+}
+
+
+@keyframes heroMouseWheel{
+
+    0%{
+
+        opacity:1;
+
+        transform:
+            translateY(0);
+
+    }
+
+    60%{
+
+        opacity:.2;
+
+        transform:
+            translateY(14px);
+
+    }
+
+    100%{
+
+        opacity:0;
+
+        transform:
+            translateY(18px);
+
+    }
+
+}
+
+
+@keyframes heroScrollFade{
+
+    0%{
+
+        opacity:.55;
+
+    }
+
+    50%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        opacity:.55;
+
+    }
+
+}
+
+
+/*==============================================================================
+    68. RESPONSIVE
+==============================================================================*/
+
+@media(max-width:992px){
+
+    .hero__scroll{
+
+        bottom:28px;
+
+    }
+
+}
+
+
+@media(max-width:768px){
+
+    .hero__scroll{
+
+        display:none;
+
+    }
+
+}
+
+
+/*==============================================================================
+    END PART 9
+==============================================================================*/
+/*==============================================================================
+    69. FINAL RESPONSIVE
+==============================================================================*/
+
+@media (max-width: 1200px){
+
+    .hero{
+
+        min-height:auto;
+
+    }
+
+    .hero__container{
+
+        padding-top:140px;
+
+        padding-bottom:80px;
+
+    }
+
+}
+
+
+@media (max-width: 992px){
+
+    .hero__wrapper{
+
+        grid-template-columns:1fr;
+
+        gap:64px;
+
+    }
+
+    .hero__left{
+
+        order:2;
+
+        align-items:center;
+
+        text-align:center;
+
+    }
+
+    .hero__right{
+
+        order:1;
+
+    }
+
+}
+
+
+@media (max-width:768px){
+
+    .hero__container{
+
+        padding-inline:20px;
+
+        padding-top:120px;
+
+        padding-bottom:60px;
+
+    }
+
+}
+
+
+@media (max-width:576px){
+
+    .hero__container{
+
+        padding-inline:16px;
+
+    }
+
+}
+
+
+/*==============================================================================
+    70. IMAGE OPTIMIZATION
+==============================================================================*/
+
+.hero__image img{
+
+    user-select:none;
+
+    -webkit-user-drag:none;
+
+    image-rendering:auto;
+
+}
+
+
+/*==============================================================================
+    71. ACCESSIBILITY
+==============================================================================*/
+
+.hero a:focus-visible,
+
+.hero button:focus-visible{
+
+    outline:3px solid rgba(212,175,55,.45);
+
+    outline-offset:4px;
+
+}
+
+
+/*==============================================================================
+    72. REDUCED MOTION
+==============================================================================*/
+
+@media (prefers-reduced-motion: reduce){
+
+    .hero *{
+
+        animation:none !important;
+
+        transition:none !important;
+
+        scroll-behavior:auto !important;
+
+    }
+
+}
+
+
+/*==============================================================================
+    73. GPU OPTIMIZATION
+==============================================================================*/
+
+.hero__image,
+
+.hero__card,
+
+.hero__badge,
+
+.hero__shape,
+
+.hero__mouse{
+
+    transform:translateZ(0);
+
+    backface-visibility:hidden;
+
+    will-change:transform;
+
+}
+
+
+/*==============================================================================
+    74. HOVER SUPPORT
+==============================================================================*/
+
+@media (hover:hover){
+
+    .hero__card:hover{
+
+        cursor:default;
+
+    }
+
+}
+
+
+/*==============================================================================
+    75. PRINT
+==============================================================================*/
+
+@media print{
+
+    .hero{
+
+        min-height:auto;
+
+    }
+
+    .hero__scroll,
+
+    .hero__decor{
+
+        display:none;
+
+    }
+
+}
+
+
+/*==============================================================================
+    76. FINAL CLEANUP
+==============================================================================*/
+
+.hero *{
+
+    box-sizing:border-box;
+
+}
+
+
+.hero img{
+
+    max-width:100%;
+
+    display:block;
+
+}
+
+
+.hero a{
+
+    text-decoration:none;
+
+}
+
+
+.hero ul,
+
+.hero ol{
+
+    margin:0;
+
+    padding:0;
+
+    list-style:none;
+
+}
+
+
+/*==============================================================================
+    END HERO
+==============================================================================*/

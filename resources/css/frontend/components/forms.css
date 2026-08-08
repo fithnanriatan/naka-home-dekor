@@ -1,0 +1,447 @@
+/*==============================================================================
+ *
+ * NAKA HOME DEKOR
+ *------------------------------------------------------------------------------
+ * File        : forms.css
+ * Folder      : assets/css/components
+ * Version     : 1.0.0 (Final V1)
+ * Description : Global Form Component
+ * Author      : Ahmad Sulistiyo
+ *
+ *------------------------------------------------------------------------------
+ * TABLE OF CONTENTS
+ *------------------------------------------------------------------------------
+ * 1. Form
+ * 2. Form Group
+ * 3. Label
+ * 4. Form Control
+ * 5. Textarea
+ * 6. Select
+ * 7. Input Icon
+ *
+ *==============================================================================*/
+
+
+/*==============================================================================
+    1. FORM
+==============================================================================*/
+
+.form{
+
+    width:100%;
+
+}
+
+
+/*==============================================================================
+    2. FORM GROUP
+==============================================================================*/
+
+.form__group{
+
+    display:flex;
+
+    flex-direction:column;
+
+    margin-bottom:var(--space-6);
+
+}
+
+
+/*==============================================================================
+    3. LABEL
+==============================================================================*/
+
+.form__label{
+
+    margin-bottom:var(--space-2);
+
+    font-size:var(--fs-sm);
+
+    font-weight:var(--fw-semibold);
+
+    color:var(--color-text);
+
+}
+
+
+/*==============================================================================
+    4. FORM CONTROL
+==============================================================================*/
+
+.form__control{
+
+    width:100%;
+
+    min-height:var(--input-height);
+
+    padding-inline:var(--input-padding-x);
+
+    border:1px solid var(--color-border);
+
+    border-radius:var(--input-radius);
+
+    background:var(--color-surface);
+
+    color:var(--color-text);
+
+    font-size:var(--fs-base);
+
+    transition:
+        border-color var(--transition-normal),
+        box-shadow var(--transition-normal),
+        background var(--transition-normal);
+
+}
+
+.form__control::placeholder{
+
+    color:var(--color-text-muted);
+
+}
+
+.form__control:focus{
+
+    border-color:var(--color-primary);
+
+    box-shadow:0 0 0 4px rgba(40,89,77,.12);
+
+}
+
+
+/*==============================================================================
+    5. TEXTAREA
+==============================================================================*/
+
+textarea.form__control{
+
+    min-height:160px;
+
+    padding-block:var(--space-4);
+
+    resize:vertical;
+
+}
+
+
+/*==============================================================================
+    6. SELECT
+==============================================================================*/
+
+select.form__control{
+
+    cursor:pointer;
+
+    appearance:none;
+
+    -webkit-appearance:none;
+
+}
+
+
+/*==============================================================================
+    7. INPUT ICON
+==============================================================================*/
+
+.form__group--icon{
+
+    position:relative;
+
+}
+
+.form__group--icon .form__control{
+
+    padding-left:3rem;
+
+}
+
+.form__icon{
+
+    position:absolute;
+
+    top:50%;
+
+    left:var(--space-4);
+
+    transform:translateY(-50%);
+
+    color:var(--color-text-light);
+
+    pointer-events:none;
+
+}
+/*==============================================================================
+    8. CHECKBOX
+==============================================================================*/
+
+.form__check{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:var(--space-3);
+
+}
+
+.form__check input[type="checkbox"]{
+
+    width:20px;
+
+    height:20px;
+
+    accent-color:var(--color-primary);
+
+    cursor:pointer;
+
+}
+
+.form__check label{
+
+    cursor:pointer;
+
+    color:var(--color-text-light);
+
+}
+
+
+/*==============================================================================
+    9. RADIO BUTTON
+==============================================================================*/
+
+.form__radio{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:var(--space-3);
+
+}
+
+.form__radio input[type="radio"]{
+
+    width:20px;
+
+    height:20px;
+
+    accent-color:var(--color-primary);
+
+    cursor:pointer;
+
+}
+
+.form__radio label{
+
+    cursor:pointer;
+
+    color:var(--color-text-light);
+
+}
+
+
+/*==============================================================================
+    10. SWITCH
+==============================================================================*/
+
+.form__switch{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:var(--space-3);
+
+}
+
+.form__switch input{
+
+    accent-color:var(--color-primary);
+
+}
+
+
+/*==============================================================================
+    11. HELPER TEXT
+==============================================================================*/
+
+.form__helper{
+
+    margin-top:var(--space-2);
+
+    font-size:var(--fs-sm);
+
+    color:var(--color-text-muted);
+
+}
+
+
+/*==============================================================================
+    12. VALIDATION
+==============================================================================*/
+
+.form__control:invalid{
+
+    border-color:var(--color-danger);
+
+}
+
+.form__control:valid{
+
+    border-color:var(--color-success);
+
+}
+
+
+/*==============================================================================
+    13. ERROR STATE
+==============================================================================*/
+
+.form__group--error .form__control{
+
+    border-color:var(--color-danger);
+
+}
+
+.form__group--error .form__label{
+
+    color:var(--color-danger);
+
+}
+
+.form__error{
+
+    margin-top:var(--space-2);
+
+    font-size:var(--fs-sm);
+
+    color:var(--color-danger);
+
+}
+
+
+/*==============================================================================
+    14. SUCCESS STATE
+==============================================================================*/
+
+.form__group--success .form__control{
+
+    border-color:var(--color-success);
+
+}
+
+.form__group--success .form__label{
+
+    color:var(--color-success);
+
+}
+
+.form__success{
+
+    margin-top:var(--space-2);
+
+    font-size:var(--fs-sm);
+
+    color:var(--color-success);
+
+}
+
+
+/*==============================================================================
+    15. SEARCH INPUT
+==============================================================================*/
+
+.form__search{
+
+    position:relative;
+
+}
+
+.form__search .form__control{
+
+    padding-right:3rem;
+
+}
+
+.form__search-button{
+
+    position:absolute;
+
+    top:50%;
+
+    right:var(--space-4);
+
+    transform:translateY(-50%);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:transparent;
+
+    color:var(--color-text-light);
+
+}
+
+
+/*==============================================================================
+    16. DISABLED & READONLY
+==============================================================================*/
+
+.form__control:disabled{
+
+    cursor:not-allowed;
+
+    background:#F3F4F6;
+
+    opacity:var(--opacity-disabled);
+
+}
+
+.form__control[readonly]{
+
+    background:#F9FAFB;
+
+}
+
+
+/*==============================================================================
+    17. RESPONSIVE
+==============================================================================*/
+
+@media (max-width:768px){
+
+    .form__group{
+
+        margin-bottom:var(--space-5);
+
+    }
+
+    textarea.form__control{
+
+        min-height:140px;
+
+    }
+
+}
+
+
+/*==============================================================================
+    18. ACCESSIBILITY
+==============================================================================*/
+
+.form__control:focus-visible{
+
+    outline:2px solid var(--color-secondary);
+
+    outline-offset:2px;
+
+}
+
+.form__control::placeholder{
+
+    opacity:.7;
+
+}
