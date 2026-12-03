@@ -13,7 +13,7 @@ class ReviewController extends Controller
         $query = Review::with(['customer', 'project'])->latest();
 
         if ($request->filled('status')) {
-            $query->where('is_approved', $request->status === 'approved');
+            $query->where('is_approved', $request->status === 'displayed');
         }
 
         $reviews = $query->paginate(15)->withQueryString();
@@ -22,19 +22,26 @@ class ReviewController extends Controller
     }
 
     /**
-     * Setujui ulasan agar tampil di landing page.
+     * Ubah status tayang ulasan di landing page.
      */
-    public function update(Review $review)
+    public function update(Request $request, Review $review)
     {
-        $review->update(['is_approved' => true]);
+        $action = $request->input('action', 'show');
+        $isDisplayed = $action === 'show';
+
+        $review->update(['is_approved' => $isDisplayed]);
+
+        $message = $isDisplayed 
+            ? 'Ulasan akan ditampilkan di landing page.' 
+            : 'Ulasan disembunyikan dari landing page.';
 
         return redirect()
             ->route('admin.reviews.index')
-            ->with('success', 'Ulasan berhasil disetujui dan akan tampil di landing page.');
+            ->with('success', $message);
     }
 
     /**
-     * Tolak ulasan — sesuai spek, menolak berarti menghapus (bukan sekadar sembunyikan).
+     * Hapus ulasan.
      */
     public function destroy(Review $review)
     {
@@ -42,6 +49,6 @@ class ReviewController extends Controller
 
         return redirect()
             ->route('admin.reviews.index')
-            ->with('success', 'Ulasan berhasil ditolak dan dihapus.');
+            ->with('success', 'Ulasan berhasil dihapus.');
     }
 }

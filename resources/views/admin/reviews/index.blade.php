@@ -10,8 +10,8 @@
                 <div class="col-sm-6 col-md-3">
                     <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
                         <option value="">Semua Status</option>
-                        <option value="pending" {{ request('status') === 'pending' ? 'selected' : '' }}>Menunggu Persetujuan</option>
-                        <option value="approved" {{ request('status') === 'approved' ? 'selected' : '' }}>Disetujui</option>
+                        <option value="hidden" {{ request('status') === 'hidden' ? 'selected' : '' }}>Disembunyikan</option>
+                        <option value="displayed" {{ request('status') === 'displayed' ? 'selected' : '' }}>Ditampilkan</option>
                     </select>
                 </div>
                 @if (request('status'))
@@ -30,7 +30,7 @@
                             <th>Proyek</th>
                             <th class="text-center">Rating</th>
                             <th>Komentar</th>
-                            <th class="text-center">Status</th>
+                            <th class="text-center">Tampil di Landing Page</th>
                             <th></th>
                         </tr>
                     </thead>
@@ -53,29 +53,31 @@
                                 <td style="max-width:320px;">{{ $review->comment }}</td>
                                 <td class="text-center">
                                     @if ($review->is_approved)
-                                        <span class="badge rounded-pill text-bg-success">Disetujui</span>
+                                        <span class="badge rounded-pill text-bg-success">Ya</span>
                                     @else
-                                        <span class="badge rounded-pill text-bg-warning">Menunggu</span>
+                                        <span class="badge rounded-pill text-bg-secondary">Tidak</span>
                                     @endif
                                 </td>
                                 <td class="text-end text-nowrap">
-                                    @unless ($review->is_approved)
+                                    @if ($review->is_approved)
                                         <form method="POST" action="{{ route('admin.reviews.update', $review) }}" class="d-inline">
                                             @csrf
                                             @method('PUT')
-                                            <button type="submit" class="btn btn-sm btn-outline-success">
-                                                <i class="bi bi-check-lg"></i> Setujui
+                                            <input type="hidden" name="action" value="hide">
+                                            <button type="submit" class="btn btn-sm btn-outline-secondary">
+                                                <i class="bi bi-eye-slash"></i> Sembunyikan
                                             </button>
                                         </form>
-                                    @endunless
-                                    <form method="POST" action="{{ route('admin.reviews.destroy', $review) }}" class="d-inline"
-                                        onsubmit="return confirm('Tolak dan hapus ulasan ini?');">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn btn-sm btn-outline-danger">
-                                            <i class="bi bi-trash"></i> Hapus
-                                        </button>
-                                    </form>
+                                    @else
+                                        <form method="POST" action="{{ route('admin.reviews.update', $review) }}" class="d-inline">
+                                            @csrf
+                                            @method('PUT')
+                                            <input type="hidden" name="action" value="show">
+                                            <button type="submit" class="btn btn-sm btn-outline-success">
+                                                <i class="bi bi-eye"></i> Tampilkan
+                                            </button>
+                                        </form>
+                                    @endif
                                 </td>
                             </tr>
                         @empty

@@ -60,11 +60,13 @@ Route::middleware(['auth', 'role:admin'])
             ]);
         })->name('dashboard');
 
-        Route::resource('projects', ProjectController::class)->only(['index', 'create', 'store', 'show']);
+        Route::resource('projects', ProjectController::class)->only(['index', 'create', 'store', 'show', 'edit', 'update']);
         Route::get('/projects/{project}/invoice', [ProjectController::class, 'invoice'])
             ->name('projects.invoice');
         Route::patch('/projects/{project}/complete', [ProjectController::class, 'markAsCompleted'])
             ->name('projects.complete');
+        Route::patch('/projects/{project}/cancel', [ProjectController::class, 'markAsCancelled'])
+            ->name('projects.cancel');
 
         Route::get('/projects/{project}/progress', [ProjectProgressController::class, 'create'])
             ->name('projects.progress.create');
@@ -94,6 +96,7 @@ Route::middleware(['auth', 'role:customer'])
     ->group(function () {
         Route::get('/dashboard', [CustomerDashboardController::class, 'index'])->name('dashboard');
         Route::get('/projects/{project}', [CustomerProjectController::class, 'show'])->name('projects.show');
+        Route::get('/projects/{project}/invoice', [CustomerProjectController::class, 'invoice'])->name('projects.invoice');
         Route::post('/projects/{project}/reviews', [CustomerReviewController::class, 'store'])->name('reviews.store');
     });
 

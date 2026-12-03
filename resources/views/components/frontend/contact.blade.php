@@ -18,7 +18,7 @@
         <div class="row g-4 align-items-start">
             
             {{-- Left Column: Contact Form --}}
-            <div class="col-lg-7" data-aos="fade-right">
+            <div class="col-lg-7" data-aos="fade-up">
                 <div class="card border-0 rounded-4 p-4 p-md-5 shadow-sm bg-white">
                     <form id="contactForm" onsubmit="event.preventDefault(); sendContactForm('whatsapp');">
                         <div class="row g-3">
@@ -80,15 +80,15 @@
                             </div>
 
                             {{-- Action Buttons --}}
-                            <div class="col-12 mt-4 d-flex flex-wrap align-items-center gap-3">
-                                <button type="button" onclick="sendContactForm('email')" class="btn rounded-pill px-4 py-3 fw-semibold text-white d-inline-flex align-items-center gap-2 shadow-sm" style="background-color: #2d5a4c; border: none;">
-                                    <span>Kirim Pesan</span>
-                                    <i class="bi bi-send-fill" style="font-size: 0.9rem;"></i>
-                                </button>
-                                
-                                <button type="button" onclick="sendContactForm('whatsapp')" class="btn rounded-pill px-4 py-3 fw-semibold text-white d-inline-flex align-items-center gap-2 shadow-sm" style="background-color: #25d366; border: none;">
+                            <div class="col-12 mt-4 d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center gap-3">
+                                <button type="button" onclick="sendContactForm('whatsapp')" class="btn rounded-pill px-4 py-3 fw-semibold text-white d-inline-flex align-items-center justify-content-center gap-2 shadow-sm" style="background-color: #25d366; border: none;">
                                     <i class="bi bi-whatsapp fs-5"></i>
-                                    <span>WhatsApp</span>
+                                    <span>Kirim via WhatsApp</span>
+                                </button>
+
+                                <button type="button" onclick="sendContactForm('email')" class="btn rounded-pill px-4 py-3 fw-semibold text-white d-inline-flex align-items-center justify-content-center gap-2 shadow-sm" style="background-color: #2d5a4c; border: none;">
+                                    <span>Kirim via Email</span>
+                                    <i class="bi bi-envelope-fill" style="font-size: 0.9rem;"></i>
                                 </button>
                             </div>
 
@@ -98,7 +98,7 @@
             </div>
 
             {{-- Right Column: Information Cards --}}
-            <div class="col-lg-5" data-aos="fade-left">
+            <div class="col-lg-5" data-aos="fade-up">
                 
                 {{-- 1. Maps Card --}}
                 <div class="card border-0 rounded-4 overflow-hidden shadow-sm position-relative mb-4" style="height: 200px;">
@@ -224,6 +224,13 @@
         if (service) text += `• *Layanan yang Diinginkan*: ${service}\n`;
         if (budget) text += `• *Estimasi Budget*: ${budget}\n`;
         if (message) text += `• *Detail Keinginan*: ${message}\n`;
+
+        if (type === 'email') {
+            const subject = encodeURIComponent(`Konsultasi Interior - ${name}${service ? ' (' + service + ')' : ''}`);
+            const plainBody = text.replace(/\*/g, '');
+            window.location.href = `mailto:hello@nakahomedekor.com?subject=${subject}&body=${encodeURIComponent(plainBody)}`;
+            return;
+        }
 
         const encodedText = encodeURIComponent(text);
         const waNumber = '6281234567890';

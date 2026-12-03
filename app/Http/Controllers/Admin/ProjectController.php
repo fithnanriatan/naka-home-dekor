@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreProjectRequest;
+use App\Http\Requests\UpdateProjectRequest;
 use App\Models\Project;
 use App\Models\User;
 use App\Services\UserAccountService;
@@ -118,6 +119,77 @@ class ProjectController extends Controller
         return view('admin.projects.show', compact('project'));
     }
 
+    public function edit(Project $project)
+    {
+        if ($project->status !== Project::STATUS_IN_PROGRESS) {
+            return redirect()
+                ->route('admin.projects.show', $project)
+                ->with('error', 'Hanya proyek yang sedang berjalan yang dapat diedit.');
+        }
+
+        $project->load(['customer', 'items', 'payments']);
+
+        return view('admin.projects.edit', compact('project'));
+    }
+
+    public function update(UpdateProjectRequest $request, Project $project)
+    {
+        if ($project->status !== Project::STATUS_IN_PROGRESS) {
+            return redirect()
+                ->route('admin.projects.show', $project)
+                ->with('error', 'Hanya proyek yang sedang berjalan yang dapat diedit.');
+        }
+
+        $validated = $request->validated();
+
+        DB::transaction(function () use ($validated, $project) {
+            $project->update([
+                'name' => $validated['name'],
+                'description' => $validated['description'] ?? null,
+                'address' => $validated['address'] ?? null,
+                'start_date' => $validated['start_date'] ?? null,
+                'target_date' => $validated['target_date'] ?? null,
+            ]);
+
+            $existingItems = $project->items()->get()->keyBy('id');
+            $keptIds = [];
+
+            foreach ($validated['items'] as $index => $itemData) {
+                $itemId = isset($itemData['id']) ? (int) $itemData['id'] : null;
+                $amount = round($itemData['quantity'] * $itemData['unit_price'], 2);
+
+                if ($itemId && $existingItems->has($itemId)) {
+                    $existingItems->get($itemId)->update([
+                        'description' => $itemData['description'],
+                        'quantity' => $itemData['quantity'],
+                        'unit' => $itemData['unit'],
+                        'unit_price' => $itemData['unit_price'],
+                        'amount' => $amount,
+                        'order_number' => $index,
+                    ]);
+                    $keptIds[] = $itemId;
+                } else {
+                    $created = $project->items()->create([
+                        'description' => $itemData['description'],
+                        'quantity' => $itemData['quantity'],
+                        'unit' => $itemData['unit'],
+                        'unit_price' => $itemData['unit_price'],
+                        'amount' => $amount,
+                        'order_number' => $index,
+                    ]);
+                    $keptIds[] = $created->id;
+                }
+            }
+
+            $project->items()->whereNotIn('id', $keptIds)->delete();
+            $project->recalculateTotalAmount();
+        });
+
+        return redirect()
+            ->route('admin.projects.show', $project)
+            ->with('success', 'Perubahan proyek berhasil disimpan.');
+    }
+
     public function invoice(Project $project)
     {
         $project->load(['customer', 'items', 'payments']);
@@ -135,8 +207,27 @@ class ProjectController extends Controller
 
     public function markAsCompleted(Project $project)
     {
+        if ($project->status !== Project::STATUS_IN_PROGRESS) {
+            return back()->with('error', 'Hanya proyek yang sedang berjalan yang dapat diselesaikan.');
+        }
+
         $project->update(['status' => Project::STATUS_COMPLETED]);
 
         return back()->with('success', 'Status proyek berhasil diubah menjadi Selesai.');
+    }
+
+    public function markAsCancelled(Project $project)
+    {
+        if ($project->status === Project::STATUS_COMPLETED) {
+            return back()->with('error', 'Proyek yang sudah selesai tidak dapat dibatalkan.');
+        }
+
+        if ($project->status === Project::STATUS_CANCELLED) {
+            return back()->with('error', 'Proyek ini sudah dibatalkan.');
+        }
+
+        $project->update(['status' => Project::STATUS_CANCELLED]);
+
+        return back()->with('success', 'Proyek berhasil dibatalkan.');
     }
 }

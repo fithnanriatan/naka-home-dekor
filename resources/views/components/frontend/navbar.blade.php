@@ -133,23 +133,19 @@
                 {{-- ========================================= --}}
 
                 <div class="header__actions">
-
-                    <a
-                        href="{{ route('login') }}"
-                        class="header__button header__button--admin">
-
-                        Login Admin
-
-                    </a>
-
-                    <a
-                        href="#"
-                        class="header__button header__button--customer">
-
-                        Customer Area
-
-                    </a>
-
+                    @auth
+                        <a
+                            href="{{ auth()->user()->role === \App\Models\User::ROLE_ADMIN ? route('admin.dashboard') : route('customer.dashboard') }}"
+                            class="header__button header__button--admin">
+                            Dashboard Saya
+                        </a>
+                    @else
+                        <a
+                            href="{{ route('login') }}"
+                            class="header__button header__button--admin">
+                            Masuk / Pantau Proyek
+                        </a>
+                    @endauth
                 </div>
 
                 {{-- ========================================= --}}
@@ -244,23 +240,19 @@
         </nav>
 
         <div class="header__drawer-actions">
-
-            <a
-                href="{{ route('login') }}"
-                class="header__button header__button--admin">
-
-                Login Admin
-
-            </a>
-
-            <a
-                href="#"
-                class="header__button header__button--customer">
-
-                Customer Area
-
-            </a>
-
+            @auth
+                <a
+                    href="{{ auth()->user()->role === \App\Models\User::ROLE_ADMIN ? route('admin.dashboard') : route('customer.dashboard') }}"
+                    class="header__button header__button--admin">
+                    Dashboard Saya
+                </a>
+            @else
+                <a
+                    href="{{ route('login') }}"
+                    class="header__button header__button--admin">
+                    Masuk / Pantau Proyek
+                </a>
+            @endauth
         </div>
 
     </div>

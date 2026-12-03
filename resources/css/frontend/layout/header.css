@@ -345,8 +345,6 @@
     16. PERFORMANCE
 ==============================================================================*/
 
-.header,
-
 .header__wrapper,
 
 .header__logo-image {
@@ -1775,7 +1773,7 @@
 
 .header.is-scrolled{
 
-    overflow:hidden;
+    overflow:visible;
 
 }
 /* 
@@ -1892,57 +1890,7 @@
 
     .header__nav{
 
-        position:fixed;
-
-        inset:72px 0 0 auto;
-
-        width:320px;
-
-        height:calc(100vh - 72px);
-
-        padding:32px;
-
-        background:#FFFFFF;
-
-        box-shadow:
-
-            -10px 0 35px rgba(15,23,42,.08);
-
-        transform:translateX(100%);
-
-        transition:transform .35s ease;
-
-    }
-
-    .header.is-open .header__nav{
-
-        transform:translateX(0);
-
-    }
-
-    .header__menu{
-
-        flex-direction:column;
-
-        align-items:flex-start;
-
-        gap:24px;
-
-    }
-
-    .header__actions{
-
-        margin-top:32px;
-
-        width:100%;
-
-        flex-direction:column;
-
-    }
-
-    .header__button{
-
-        width:100%;
+        display:none;
 
     }
 
@@ -2037,15 +1985,11 @@
     09. GPU OPTIMIZATION
 ==============================================================================*/
 
-.header,
-
 .header__wrapper,
 
 .header__button,
 
-.header__logo,
-
-.header__nav{
+.header__logo {
 
     transform:translateZ(0);
 

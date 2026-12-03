@@ -9,11 +9,17 @@ class ServiceFrontendController extends Controller
 {
     public function show($identifier)
     {
-        $service = Service::where(function ($query) use ($identifier) {
-                $query->where('slug', $identifier)
-                    ->orWhere('id', $identifier);
-            })
+        $service = Service::where('slug', $identifier)
+            ->orWhere('id', $identifier)
             ->first();
+
+        if ($service && ! $service->is_active) {
+            abort(404);
+        }
+
+        if (! $service && Service::count() > 0) {
+            abort(404);
+        }
 
         if (!$service) {
             $defaults = [
@@ -116,6 +122,7 @@ class ServiceFrontendController extends Controller
         // Get other services for recommendation
         $otherServices = Service::where('is_active', true)
             ->where('id', '!=', $service->id ?? 0)
+            ->orderBy('order_number')
             ->take(3)
             ->get();
 

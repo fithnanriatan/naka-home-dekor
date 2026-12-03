@@ -42,6 +42,17 @@ export function initTestimonial() {
     nextButton?.addEventListener('click', () => showSlide(activeIndex + 1));
     pickers.forEach((picker) => picker.addEventListener('click', () => showSlide(Number(picker.dataset.index))));
 
+    let startX = 0;
+    slider.addEventListener('touchstart', (e) => {
+        startX = e.changedTouches[0]?.screenX ?? 0;
+    }, { passive: true });
+    slider.addEventListener('touchend', (e) => {
+        const diff = (e.changedTouches[0]?.screenX ?? 0) - startX;
+        if (Math.abs(diff) > 45 && slides.length > 1) {
+            showSlide(diff < 0 ? activeIndex + 1 : activeIndex - 1);
+        }
+    }, { passive: true });
+
     testimonialCarousel = { showSlide };
     showSlide(0);
 }

@@ -4,12 +4,17 @@ namespace App\Http\Controllers\Customer;
 
 use App\Http\Controllers\Controller;
 use App\Models\Project;
+use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $projects = auth()->user()->projects()->with('items')->latest()->get();
+        $projects = auth()->user()->projects()->with(['items', 'payments'])->latest()->get();
+
+        if ($projects->count() === 1 && ! $request->boolean('list')) {
+            return redirect()->route('customer.projects.show', $projects->first());
+        }
 
         return view('customer.dashboard', [
             'projects' => $projects,

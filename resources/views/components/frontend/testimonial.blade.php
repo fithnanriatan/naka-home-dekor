@@ -14,7 +14,7 @@
             @endif
 
             @php
-                $customerName = $review->customer?->username ?: $review->customer?->name ?: 'Pelanggan NAKA';
+                $customerName = $review->customer?->name ?: $review->customer?->username ?: 'Klien NAKA Home Dekor';
                 $initials = collect(preg_split('/\s+/', trim($customerName)))->filter()->take(2)->map(fn ($word) => mb_strtoupper(mb_substr($word, 0, 1)))->implode('') ?: 'NK';
                 $location = $review->project?->address;
                 $projectName = $review->project?->name;
@@ -53,10 +53,12 @@
                     <div class="testimonial__avatars" aria-label="Pilih testimonial">
                         @foreach($reviews as $avatarIndex => $avatarReview)
                             @php
-                                $avatarName = $avatarReview->customer?->username ?: $avatarReview->customer?->name ?: 'Pelanggan NAKA';
+                                $avatarName = $avatarReview->customer?->name ?: $avatarReview->customer?->username ?: 'Klien NAKA Home Dekor';
                                 $avatarInitials = collect(preg_split('/\s+/', trim($avatarName)))->filter()->take(2)->map(fn ($word) => mb_strtoupper(mb_substr($word, 0, 1)))->implode('') ?: 'NK';
                             @endphp
-                            <button type="button" class="testimonial__avatar-picker {{ $avatarIndex === 0 ? 'is-active' : '' }}" data-index="{{ $avatarIndex }}" aria-label="Lihat testimonial {{ $avatarName }}" aria-pressed="{{ $avatarIndex === 0 ? 'true' : 'false' }}"><span class="testimonial-card__avatar testimonial-avatar--{{ ($avatarIndex % 4) + 1 }}" aria-hidden="true">{{ $avatarInitials }}</span></button>
+                            <button type="button" class="testimonial__avatar-picker {{ $avatarIndex === 0 ? 'is-active' : '' }}" data-index="{{ $avatarIndex }}" aria-label="Lihat testimonial {{ $avatarName }}" aria-pressed="{{ $avatarIndex === 0 ? 'true' : 'false' }}">
+                                <span class="testimonial-card__avatar testimonial-avatar--{{ ($avatarIndex % 4) + 1 }}" aria-hidden="true">{{ $avatarInitials }}</span>
+                            </button>
                         @endforeach
                     </div>
                 </div>

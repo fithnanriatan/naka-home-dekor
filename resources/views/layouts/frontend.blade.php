@@ -58,9 +58,10 @@
     {{-- Floating Actions --}}
     {{-- ===================================================== --}}
 
-    <x-frontend.floating-whatsapp />
-
-    <x-frontend.floating-call />
+    <div class="floating">
+        <x-frontend.floating-whatsapp />
+        <x-frontend.floating-call />
+    </div>
 
     {{-- ===================================================== --}}
     {{-- Back To Top --}}

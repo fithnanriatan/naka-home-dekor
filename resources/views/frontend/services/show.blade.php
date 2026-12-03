@@ -66,10 +66,10 @@
 {{-- ========================================================= --}}
 <section class="service-detail-section py-5">
     <div class="container">
-        <div class="row g-5 align-items-start">
+        <div class="row g-4 g-lg-5 align-items-start">
             
             {{-- Left: Deskripsi Lengkap --}}
-            <div class="col-lg-7" data-aos="fade-right">
+            <div class="col-lg-7" data-aos="fade-up">
                 <span class="badge-tag mb-2">Gambaran Layanan</span>
                 <h2 class="section-heading mb-4">Pengalaman Desain & Pengerjaan Presisi</h2>
                 
@@ -96,7 +96,7 @@
             </div>
 
             {{-- Right: Spesifikasi Detail (Checklist ✔) --}}
-            <div class="col-lg-5" data-aos="fade-left">
+            <div class="col-lg-5" data-aos="fade-up">
                 <div class="service-spec-card p-4 rounded-4 shadow-sm border">
                     <h3 class="spec-card__title mb-4 pb-2 border-bottom">Spesifikasi Layanan</h3>
 
@@ -162,9 +162,9 @@
             <p class="text-muted">Hasil karya dan contoh dokumentasi pengerjaan kami untuk {{ $service->title }}.</p>
         </div>
 
-        <div class="row g-4 justify-content-center">
+        <div class="row g-3 g-md-4 justify-content-center">
             @foreach($gallery as $idx => $imgUrl)
-                <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="{{ 100 * ($idx + 1) }}">
+                <div class="col-6 col-lg-3" data-aos="zoom-in" data-aos-delay="{{ 100 * ($idx + 1) }}">
                     <div class="gallery-card rounded-4 overflow-hidden shadow-sm position-relative">
                         <img src="{{ $imgUrl }}" alt="{{ $service->title }} Foto {{ $idx + 1 }}" class="img-fluid w-100 gallery-card__img">
                         <div class="gallery-card__overlay d-flex align-items-center justify-content-center">
@@ -193,33 +193,33 @@
             <p class="text-muted">Langkah mudah untuk mewujudkan {{ $service->title }} impian Anda bersama tim kami.</p>
         </div>
 
-        <div class="row g-4">
-            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
-                <div class="process-card p-4 rounded-4 text-center h-100">
+        <div class="row g-3 g-md-4">
+            <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                <div class="process-card p-3 p-md-4 rounded-4 text-center h-100">
                     <div class="process-number mb-3">1</div>
                     <h4 class="process-title fw-bold text-dark mb-2">Survey</h4>
                     <p class="process-desc text-muted small mb-0">Tim kami datang ke lokasi Anda untuk melakukan pengukuran presisi & konsultasi tata ruang gratis.</p>
                 </div>
             </div>
 
-            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
-                <div class="process-card p-4 rounded-4 text-center h-100">
+            <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                <div class="process-card p-3 p-md-4 rounded-4 text-center h-100">
                     <div class="process-number mb-3">2</div>
                     <h4 class="process-title fw-bold text-dark mb-2">Design</h4>
                     <p class="process-desc text-muted small mb-0">Pembuatan visualisasi 3D render dan layout 2D interaktif yang disesuaikan hingga Anda puas.</p>
                 </div>
             </div>
 
-            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
-                <div class="process-card p-4 rounded-4 text-center h-100">
+            <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                <div class="process-card p-3 p-md-4 rounded-4 text-center h-100">
                     <div class="process-number mb-3">3</div>
                     <h4 class="process-title fw-bold text-dark mb-2">Produksi</h4>
                     <p class="process-desc text-muted small mb-0">Fabrikasi di workshop kami menggunakan bahan berkualitas tinggi dan supervisi ketat.</p>
                 </div>
             </div>
 
-            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
-                <div class="process-card p-4 rounded-4 text-center h-100">
+            <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+                <div class="process-card p-3 p-md-4 rounded-4 text-center h-100">
                     <div class="process-number mb-3">4</div>
                     <h4 class="process-title fw-bold text-dark mb-2">Instalasi</h4>
                     <p class="process-desc text-muted small mb-0">Pemasangan rapi & bersih di lokasi oleh teknisi berpengalaman hingga siap pakai.</p>
@@ -228,6 +228,46 @@
         </div>
     </div>
 </section>
+
+@if(isset($otherServices) && count($otherServices) > 0)
+<section class="py-5 bg-light border-top">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+            <div>
+                <span class="badge-tag">Eksplorasi</span>
+                <h2 class="section-heading mt-1 mb-0">Layanan Lainnya</h2>
+            </div>
+            <a href="{{ route('home') }}#services" class="text-decoration-none fw-semibold" style="color: #2d5a4c;">
+                Lihat Semua Layanan <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+        <div class="row g-3 g-md-4">
+            @foreach($otherServices as $other)
+                @php
+                    $otherSlug = $other->slug ?: $other->id;
+                    $otherImg = $other->image
+                        ? (str_starts_with($other->image, 'http') ? $other->image : asset('storage/' . ltrim($other->image, '/')))
+                        : 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80';
+                @endphp
+                <div class="col-md-4">
+                    <div class="figma-service-card" style="min-height: 260px;" onclick="window.location.href='{{ route('services.show', $otherSlug) }}'">
+                        <div class="figma-service-card__bg" style="background-image: url('{{ $otherImg }}');"></div>
+                        <div class="figma-service-card__overlay"></div>
+                        <div class="figma-service-card__content">
+                            <span class="figma-service-card__badge">{{ $other->category_tag }}</span>
+                            <h3 class="figma-service-card__title">{{ $other->title }}</h3>
+                            <a href="{{ route('services.show', $otherSlug) }}" class="figma-service-card__btn" onclick="event.stopPropagation();">
+                                <span>Pelajari Lebih</span>
+                                <i class="bi bi-arrow-up-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
 
 {{-- ========================================================= --}}
 {{-- 5. CTA Section --}}

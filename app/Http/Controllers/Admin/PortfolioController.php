@@ -27,11 +27,16 @@ class PortfolioController extends Controller
         return view('admin.portfolios.index', compact('portfolios'));
     }
 
-    public function create()
+    public function create(Request $request)
     {
+        $prefillProject = $request->filled('project_id')
+            ? Project::with('customer')->find($request->integer('project_id'))
+            : null;
+
         return view('admin.portfolios.create', [
             'completedProjects' => $this->completedProjectsWithMedia(),
             'portfolio' => null,
+            'prefillProject' => $prefillProject,
         ]);
     }
 

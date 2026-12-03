@@ -16,7 +16,7 @@ class UserAccountService
     public function createCustomerAccount(string $name, string $phone, ?string $email = null): array
     {
         $username = $this->generateUniqueUsername($name);
-        $plainPassword = Str::password(10, symbols: false);
+        $plainPassword = $this->generateCustomerPassword();
 
         $user = User::create([
             'name' => $name,
@@ -76,7 +76,7 @@ class UserAccountService
 
     public function resetPassword(User $user): string
     {
-        $plainPassword = Str::password(10, symbols: false);
+        $plainPassword = $this->generateCustomerPassword();
 
         $user->forceFill([
             'password' => Hash::make($plainPassword),
@@ -85,5 +85,13 @@ class UserAccountService
         ])->save();
 
         return $plainPassword;
+    }
+
+    /**
+     * Generate password acak dengan format nakaXXXXX (5 digit angka acak).
+     */
+    private function generateCustomerPassword(): string
+    {
+        return 'naka' . str_pad((string) random_int(0, 99999), 5, '0', STR_PAD_LEFT);
     }
 }

@@ -1,16 +1,13 @@
-{{-- ========================================================= --}}
-{{-- Services Section --}}
-{{-- NAKA Home Dekor --}}
-{{-- ========================================================= --}}
-
 @props(['services' => null])
 
 @php
-    if (is_null($services) || (is_object($services) && method_exists($services, 'isEmpty') && $services->isEmpty())) {
+    if (is_null($services)) {
         $services = \App\Models\Service::where('is_active', true)
             ->orderBy('order_number')
             ->get();
     }
+
+    $hasAnyDbServices = \App\Models\Service::count() > 0;
 
     $defaultServices = [
         [
@@ -26,7 +23,7 @@
             'slug' => 'bedroom-design',
             'title' => 'Bedroom Design',
             'tag' => 'KAMAR TIDUR',
-            'description' => 'Kamar tidur bernuansa hangat, nyaman, dan hangat dengan penataan headboard custom & lighting terintegrasi.',
+            'description' => 'Kamar tidur bernuansa hangat dan nyaman dengan penataan headboard custom & lighting terintegrasi.',
             'image' => 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1200&q=80'
         ],
         [
@@ -57,9 +54,7 @@
 @endphp
 
 <section id="services" class="services section py-5">
-
     <div class="container services__container">
-
         <div class="services__header text-center mb-5">
             <span class="badge-tag">Layanan Unggulan</span>
             <h2 class="services__main-title mt-2 mb-3">Solusi Interior Lengkap untuk Anda</h2>
@@ -68,32 +63,31 @@
             </p>
         </div>
 
-        <div class="figma-services-grid">
-
-            @if(isset($services) && count($services) > 0)
+        @if(isset($services) && count($services) > 0)
+            <div class="figma-services-grid">
                 @foreach($services as $index => $service)
                     @php
-                        $slug = is_object($service) ? ($service->slug ?? $service->id) : ($service['slug'] ?? $service['id']);
+                        $slug = is_object($service) ? ($service->slug ?: $service->id) : ($service['slug'] ?? $service['id']);
                         $detailUrl = route('services.show', $slug);
-                        
+
                         $img = is_object($service) ? $service->image : ($service['image'] ?? null);
                         if ($img) {
-                            $bgImage = str_starts_with($img, 'http') ? $img : asset('storage/' . $img);
+                            $bgImage = str_starts_with($img, 'http') ? $img : asset('storage/' . ltrim($img, '/'));
                         } else {
                             $bgImage = $defaultServices[$index % count($defaultServices)]['image'];
                         }
-                        
+
                         $title = is_object($service) ? $service->title : $service['title'];
                         $tag = is_object($service) ? ($service->category_tag ?? null) : ($service['tag'] ?? null);
                         if (empty($tag)) {
                             $tag = $defaultServices[$index % count($defaultServices)]['tag'];
                         }
                         $desc = is_object($service) ? ($service->description ?? '') : ($service['description'] ?? '');
-                        
+
                         $isFeatured = ($index === 0);
                     @endphp
 
-                    <div class="figma-service-card {{ $isFeatured ? 'figma-service-card--featured' : '' }}" onclick="window.location.href='{{ $detailUrl }}'">
+                    <article class="figma-service-card {{ $isFeatured ? 'figma-service-card--featured' : '' }}" onclick="window.location.href='{{ $detailUrl }}'">
                         <div class="figma-service-card__bg" style="background-image: url('{{ $bgImage }}');"></div>
                         <div class="figma-service-card__overlay"></div>
                         <div class="figma-service-card__content">
@@ -102,39 +96,42 @@
                             @if(!empty($desc))
                                 <p class="figma-service-card__desc">{{ $desc }}</p>
                             @endif
-                            
+
                             <a href="{{ $detailUrl }}" class="figma-service-card__btn" onclick="event.stopPropagation();">
                                 <span>Pelajari Lebih</span>
                                 <i class="bi bi-arrow-up-right"></i>
                             </a>
                         </div>
-                    </div>
+                    </article>
                 @endforeach
-            @else
+            </div>
+        @elseif(!$hasAnyDbServices)
+            <div class="figma-services-grid">
                 @foreach($defaultServices as $index => $item)
                     @php
                         $detailUrl = route('services.show', $item['slug']);
                         $isFeatured = ($index === 0);
                     @endphp
-                    <div class="figma-service-card {{ $isFeatured ? 'figma-service-card--featured' : '' }}" onclick="window.location.href='{{ $detailUrl }}'">
+                    <article class="figma-service-card {{ $isFeatured ? 'figma-service-card--featured' : '' }}" onclick="window.location.href='{{ $detailUrl }}'">
                         <div class="figma-service-card__bg" style="background-image: url('{{ $item['image'] }}');"></div>
                         <div class="figma-service-card__overlay"></div>
                         <div class="figma-service-card__content">
                             <span class="figma-service-card__badge">{{ $item['tag'] }}</span>
                             <h3 class="figma-service-card__title">{{ $item['title'] }}</h3>
                             <p class="figma-service-card__desc">{{ $item['description'] }}</p>
-                            
+
                             <a href="{{ $detailUrl }}" class="figma-service-card__btn" onclick="event.stopPropagation();">
                                 <span>Pelajari Lebih</span>
                                 <i class="bi bi-arrow-up-right"></i>
                             </a>
                         </div>
-                    </div>
+                    </article>
                 @endforeach
-            @endif
-
-        </div>
-
+            </div>
+        @else
+            <div class="text-center py-5 text-muted">
+                <p class="mb-0">Daftar layanan sedang diperbarui. Silakan hubungi kami untuk konsultasi langsung.</p>
+            </div>
+        @endif
     </div>
-
 </section>

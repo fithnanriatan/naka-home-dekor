@@ -3,7 +3,7 @@
         // Status proyek
         'in_progress' => ['label' => 'Berjalan', 'class' => 'text-bg-primary'],
         'completed' => ['label' => 'Selesai', 'class' => 'text-bg-success'],
-        'cancelled' => ['label' => 'Dibatalkan', 'class' => 'text-bg-secondary'],
+        'cancelled' => ['label' => 'Dibatalkan', 'class' => 'text-bg-danger'],
         // Status item pekerjaan
         'persiapan' => ['label' => 'Persiapan', 'class' => 'text-bg-secondary'],
         'proses' => ['label' => 'Proses', 'class' => 'text-bg-primary'],

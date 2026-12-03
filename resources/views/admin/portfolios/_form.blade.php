@@ -1,4 +1,13 @@
-@php $isEdit = filled($portfolio); @endphp
+@php
+    $isEdit = filled($portfolio);
+    $prefillProject = $prefillProject ?? null;
+    $selectedProjectId = old('project_id', $portfolio?->project_id ?? $prefillProject?->id);
+    $defaultTitle = old('title', $portfolio?->title ?? $prefillProject?->name);
+    $defaultDescription = old('description', $portfolio?->description ?? $prefillProject?->description);
+    $defaultClientName = old('client_name', $portfolio?->client_name ?? $prefillProject?->customer?->name);
+    $defaultLocation = old('location', $portfolio?->location ?? $prefillProject?->address);
+    $defaultCompletedAt = old('completed_at', $portfolio?->completed_at ?? ($prefillProject ? now()->locale('id')->translatedFormat('F Y') : null));
+@endphp
 
 @if ($errors->any() && ($errors->has('images') || $errors->has('images.*') || $errors->has('cover_index')))
     <div class="alert alert-danger mb-3">
@@ -29,7 +38,7 @@
                         class="form-select @error('project_id') is-invalid @enderror">
                         <option value="">-- Manual (tanpa proyek) --</option>
                         @foreach ($completedProjects as $cp)
-                            <option value="{{ $cp['id'] }}" @selected(old('project_id', $portfolio?->project_id) == $cp['id'])>
+                            <option value="{{ $cp['id'] }}" @selected($selectedProjectId == $cp['id'])>
                                 {{ $cp['name'] }}
                             </option>
                         @endforeach
@@ -50,7 +59,7 @@
                 <div class="mb-3">
                     <label class="form-label">Judul</label>
                     <input type="text" name="title" class="form-control @error('title') is-invalid @enderror"
-                        value="{{ old('title', $portfolio?->title) }}">
+                        value="{{ $defaultTitle }}">
                     @error('title')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
@@ -58,7 +67,7 @@
 
                 <div class="mb-3">
                     <label class="form-label">Deskripsi</label>
-                    <textarea name="description" rows="3" class="form-control @error('description') is-invalid @enderror">{{ old('description', $portfolio?->description) }}</textarea>
+                    <textarea name="description" rows="3" class="form-control @error('description') is-invalid @enderror">{{ $defaultDescription }}</textarea>
                     @error('description')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
@@ -68,7 +77,7 @@
                     <div class="col-md-4">
                         <label class="form-label">Klien (opsional)</label>
                         <input type="text" name="client_name" class="form-control @error('client_name') is-invalid @enderror"
-                            value="{{ old('client_name', $portfolio?->client_name) }}" placeholder="Contoh: Bpk. Hendra">
+                            value="{{ $defaultClientName }}" placeholder="Contoh: Bpk. Hendra">
                         @error('client_name')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -76,7 +85,7 @@
                     <div class="col-md-4">
                         <label class="form-label">Lokasi (opsional)</label>
                         <input type="text" name="location" class="form-control @error('location') is-invalid @enderror"
-                            value="{{ old('location', $portfolio?->location) }}" placeholder="Contoh: BSD City, Tangerang">
+                            value="{{ $defaultLocation }}" placeholder="Contoh: BSD City, Tangerang">
                         @error('location')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -84,7 +93,7 @@
                     <div class="col-md-4">
                         <label class="form-label">Selesai (opsional)</label>
                         <input type="text" name="completed_at" class="form-control @error('completed_at') is-invalid @enderror"
-                            value="{{ old('completed_at', $portfolio?->completed_at) }}" placeholder="Contoh: Mei 2024">
+                            value="{{ $defaultCompletedAt }}" placeholder="Contoh: Mei 2024">
                         @error('completed_at')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror

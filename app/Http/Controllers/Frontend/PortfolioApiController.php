@@ -21,7 +21,8 @@ class PortfolioApiController extends Controller
     {
         $dbPortfolios = Portfolio::query()
             ->where('is_active', true)
-            ->with(['images' => fn ($q) => $q->orderBy('order_number')])
+            ->with(['images' => fn ($q) => $q->orderByDesc('is_cover')->orderBy('order_number')])
+            ->orderByDesc('is_featured')
             ->orderBy('order_number')
             ->get();
 
@@ -37,6 +38,9 @@ class PortfolioApiController extends Controller
                     'title' => $portfolio->title,
                     'description' => $portfolio->description,
                     'category' => $portfolio->category,
+                    'client' => $portfolio->client_name,
+                    'location' => $portfolio->location,
+                    'completed' => $portfolio->completed_at,
                     'is_featured' => (bool) $portfolio->is_featured,
                     'thumbnail' => $coverUrl,
                     'heroImage' => $coverUrl,
@@ -44,6 +48,7 @@ class PortfolioApiController extends Controller
                         ->map(fn ($image) => [
                             'url' => $image->url,
                             'type' => $image->type,
+                            'is_cover' => (bool) $image->is_cover,
                         ])
                         ->values(),
                 ];
